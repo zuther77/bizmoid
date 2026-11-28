@@ -12,14 +12,12 @@ The two bundles compile `App/`, `Features/` and `Core/` directly (minus the `@ma
 *Why:* hosted tests hung before connecting in the agent environment, and unhosted tests are faster and more deterministic. *Trade-off:* sources compile three times; acceptable at this size.
 *Xcode workflow cost:* because Xcode owns the project (D-001), every new file under `App/`, `Features/` or `Core/` must be ticked for `captAI`, `captAIUnitTests` and `captAIIntegrationTests`. A file missing from the test targets is untested, and tests that reference it fail to compile. Extracting that code into a framework target would remove this step; not done, pending the product owner's decision.
 
-## D-003 Not sandboxed; hardened runtime in Release — Accepted for M0, revisit at M10
-M0 requests no entitlements. Screen Recording is a TCC permission, not an entitlement. Release enables the hardened runtime; Debug does not (ad-hoc test bundles would fail library validation).
-*Open:* App Store distribution would require the sandbox and changes the file-access and global-shortcut design. PRD §11 and the plan's §9 defer this to M10.
+## D-003 Direct notarized DMG; not App Store — Accepted (2026-11-28)
+M0 ships without the App Sandbox. Screen Recording is a TCC permission, not an entitlement. Release enables the hardened runtime; Debug does not (ad-hoc test bundles would fail library validation).
+*Accepted at M10:* captAI is distributed as a **Developer ID signed, notarized DMG on GitHub Releases**. App Store / sandboxed packaging is out of scope. Global shortcuts, Application Support library paths, and ScreenCaptureKit stay on the non-sandbox design. See `docs/DISTRIBUTION.md`.
 
-## D-004 Default recording shortcut `⌘⇧3` collides with macOS — Proposed
-`⌘⇧3` is the system "save screenshot of screen" shortcut, enabled by default. The PRD proposes it as the recording default, and plan hard rule 9 says defaults ship only after conflict checking.
-*M0 behavior:* the value is stored as a default but **nothing is registered** until M1.
-*Proposal:* M1 reads the system symbolic hotkeys and refuses to register a colliding default, prompting the user to pick another. The product owner should also choose a non-colliding default for recording, for example `⌃⌥⌘3`. `⌘⇧2` (screenshot) and `⌘⇧C` (Quick Copy) have no system-level conflict, but `⌘⇧C` is used by individual apps (for example Finder's Computer window), which a global shortcut will shadow. M1 conflict checking should surface this to the user.
+## D-004 Default recording shortcut is `⌘⇧9` — Accepted (2026-11-28)
+The PRD proposed `⌘⇧3`, which collides with macOS "save screenshot of screen". The product owner chose **`⌘⇧9`** (`KeyCombo.keyCode9`) as the recording default. Settings > Shortcuts still refuses colliding combos via the system symbolic-hotkey check. Screenshot remains `⌘⇧8` (D-011); Quick Copy remains `⇧⌘H` (D-019).
 
 ## D-005 Menu items for unbuilt features are visible but disabled — Accepted
 Plan rule 10 asks for a disabled, labeled feature over a button that does nothing. The menu bar lists Capture, Quick Copy, Record and Library as "— Coming Soon" and disabled. Settings controls whose effect arrives later carry a visible note.
@@ -42,9 +40,7 @@ The product owner's machine runs macOS 27 and cannot be downgraded, and macOS 27
 *Deferred:* supporting macOS 26 again means lowering the target, guarding macOS 27-only APIs with availability checks, and testing on real macOS 26 hardware (plan rule 8). This is tracked as a later task. Until then, the PRD (§1, §8), the implementation plan and the design spec still say "macOS 26+"; they should be updated when the product owner confirms this scope change.
 
 ## D-011 Screenshot default shortcut is ⌘⇧8 — Accepted (2026-11-18)
-The product owner chose ⌘⇧8 as the default screenshot shortcut, replacing the PRD's proposed ⌘⇧2. `AppSettings.screenshotShortcut` now uses `KeyCombo.keyCode8`. Apple's default screenshot shortcuts are ⌘⇧3, ⌘⇧4 and ⌘⇧5, so ⌘⇧8 is not expected to collide. This was checked against Apple's documented defaults, not by querying the live system; M1 conflict checking should still verify it at runtime. The recording (⌘⇧3) and Quick Copy (⌘⇧C) defaults are unchanged, and D-004 still applies to recording.
-
-*M1 update to D-004:* the shortcut validator now reports `⌘⇧3` as a system shortcut in Settings > Shortcuts. The recording shortcut is still not registered (recording arrives in M7), so nothing collides at runtime today. The product owner still needs to pick the recording default.
+The product owner chose ⌘⇧8 as the default screenshot shortcut, replacing the PRD's proposed ⌘⇧2. `AppSettings.screenshotShortcut` now uses `KeyCombo.keyCode8`. Apple's default screenshot shortcuts are ⌘⇧3, ⌘⇧4 and ⌘⇧5, so ⌘⇧8 is not expected to collide. Recording default is `⌘⇧9` (D-004). Quick Copy is `⇧⌘H` (D-019).
 
 ## D-012 Screenshots are saved as PNG to `~/Pictures/captAI` — Accepted for M1 (2026-11-18)
 M1 has no clipboard, OCR or assistant yet, so a finished selection is written as a PNG named `captAI yyyy-MM-dd 'at' HH.mm.ss.png` (with ` 2`, ` 3` on collisions) in the `screenshotFolderPath` setting if set, else `~/Pictures/captAI`. Settings > Storage only displays the folder; it cannot be changed in the UI yet. Writes go to a temp file and are moved into place, so a failed save never leaves a partial image. The menu offers "Reveal Last Capture".

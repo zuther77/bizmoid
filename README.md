@@ -1,44 +1,72 @@
 # captAI
 
-A native, local-first macOS utility for capturing the screen, copying text with on-device OCR, and discussing captures with an AI assistant. Source documents: `docs/captAI_PRD.md`, `docs/captAI_Design_Spec.md`, `docs/captAI_Implementation_Plan.md`.
+A native, local-first macOS menu-bar app for capturing what’s on your screen and talking about it with an AI assistant — without breaking your workflow.
 
-**Status:** Milestone M0 (foundation). The app is a menu-bar shell with a Settings window. Capture, OCR and AI arrive in later milestones.
+Press a shortcut, select a region, and get a frozen capture with a floating chat panel beside it. Or skip the model entirely and copy on-screen text with on-device OCR.
+
+**Product promise:** understand, discuss, annotate, search, and reuse what’s on your screen without unnecessarily uploading content.
+
+## What it does
+
+- **Screenshot + assistant** — dim the desktop, drag a region, keep a frozen overlay, and chat about the image with streaming replies, annotations, and action chips.
+- **Quick Copy** — offline OCR to the clipboard with no provider configured and no network.
+- **Screen recording** — region or display capture (optional system audio / mic), then post-recording analysis, moments, and follow-up chat.
+- **Local library** — screenshots, recordings, and conversations stored on disk; full-text and on-device semantic search.
+- **Your models** — bring your own API keys, OpenAI-compatible / Anthropic-style endpoints, or local Ollama vision models. Cloud sends need explicit consent.
+
+Defaults (editable in Settings): screenshot `⌘⇧8`, recording `⌘⇧9`, Quick Copy `⇧⌘H`.
 
 ## Requirements
 
-- Xcode 27 beta with the macOS 27 SDK, on macOS 27. The deployment target is macOS 27.0; earlier-OS support is deferred (see `docs/DECISIONS.md` D-010).
-- No other tools or dependencies.
+- macOS 27+ (deployment target 27.0; earlier OS support is deferred)
+- Xcode 27 with the macOS 27 SDK to build from source
+- Screen Recording permission (and Microphone if you enable it)
 
-## Project file
+## Install
 
-**Xcode owns `captAI.xcodeproj`.** Open it in Xcode, edit it there, and commit the changes. `scripts/generate_project.rb` bootstrapped the project and is kept only for reference. It refuses to run without `--force`, because running it replaces the project and discards any change made in Xcode.
+Download a notarized DMG from [GitHub Releases](https://github.com/zuther77/captAI/releases), open it, and drag **captAI** to Applications. Grant Screen Recording when prompted (you may need to relaunch once).
 
-When you add a source file under `App/`, `Features/` or `Core/`, tick its target membership for `captAI`, `captAIUnitTests` and `captAIIntegrationTests`. The unit and integration bundles compile those sources directly instead of launching the app, so a file missing from them is not tested. Files under `Tests/Unit` and `Tests/Support` belong to the unit and integration targets as before, and `Tests/UI` to `captAIUITests`.
-
-## Commands
+## Build from source
 
 ```sh
-scripts/build.sh [Debug|Release]      # build
-scripts/test.sh [unit|integration|ui|fast|all]   # fast = unit + integration (default)
-scripts/run.sh                        # build Debug and launch; look for the camera icon in the menu bar
+# optional: stable signing so Screen Recording survives rebuilds
+cp Config/Local.xcconfig.example Config/Local.xcconfig
+# edit DEVELOPMENT_TEAM in Local.xcconfig
+
+scripts/build.sh          # Debug
+scripts/run.sh            # build Debug and launch (menu bar: camera.viewfinder)
+scripts/test.sh           # unit + integration (default)
 ```
 
-The same builds and tests run from Xcode: open `captAI.xcodeproj`, choose the `captAI` scheme, ⌘R to run, ⌘U to test.
+Open `captAI.xcodeproj` in Xcode for the usual ⌘R / ⌘U workflow. **Xcode owns the project file** — edit membership there when you add sources.
 
-UI tests drive the real app and need a logged-in desktop session with Accessibility access for Xcode's test runner.
+If a nested sandbox breaks Swift macros (`malformed response`), use `CAPTAI_DISABLE_SWIFT_SANDBOX=1` with the scripts.
 
-If a build inside another macOS sandbox fails with "external macro implementation type ... malformed response", set `CAPTAI_DISABLE_SWIFT_SANDBOX=1` for the script (see `docs/KNOWN_ISSUES.md`, KI-006).
-
-## Signing
-
-Builds are ad-hoc signed by default. Screen Recording permission is tied to the signature, so to keep it across rebuilds, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` (gitignored) and set your team.
+Release packaging for GitHub Releases: notarize a Developer ID build, then `scripts/package-dmg.sh /path/to/captAI.app`. See [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md).
 
 ## Layout
 
 ```text
-App/        menu-bar app, composition root (AppEnvironment), window coordinator, permissions
-Features/   Settings (more features per milestone)
-Core/       models, geometry, storage, security/diagnostics, utilities (no UI)
-Tests/      Unit, Integration, UI, shared Support fakes, Fixtures
-docs/       DECISIONS, TEST_MATRIX, KNOWN_ISSUES, MILESTONE_REPORTS
+App/        menu-bar app, composition root, windows, permissions
+Features/   Settings, capture, workspace, library, OCR UI
+Core/       models, capture, OCR, providers, library, search, shortcuts
+Tests/      Unit, Integration, UI, Support
+docs/       PRD, design, plan, decisions, test matrix, known issues
+scripts/    build, test, run, package-dmg
 ```
+
+## Docs
+
+| Doc | Purpose |
+|---|---|
+| [`docs/captAI_PRD.md`](docs/captAI_PRD.md) | Product requirements |
+| [`docs/captAI_Design_Spec.md`](docs/captAI_Design_Spec.md) | Design |
+| [`docs/captAI_Implementation_Plan.md`](docs/captAI_Implementation_Plan.md) | Milestone plan |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Accepted product/tech decisions |
+| [`docs/TEST_MATRIX.md`](docs/TEST_MATRIX.md) | Manual test gates |
+| [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) | Open limitations |
+| [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md) | Signing, notarization, DMG releases |
+
+## License
+
+[MIT](LICENSE) © 2026 Shreeraj Pawar

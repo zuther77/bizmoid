@@ -40,11 +40,13 @@ struct ShortcutValidatorTests {
         #expect(validator(system: [system]).issue(for: different, replacing: .recording, in: AppSettings()) == nil)
     }
 
-    @Test func appleDefaultsFlagTheOldRecordingDefaultButNotTheScreenshotDefault() {
+    @Test func appleDefaultsFlagSystemScreenshotButNotProductDefaults() {
         let defaults = AppSettings()
         let validator = ShortcutValidator(system: StaticSystemShortcuts(shortcuts: SystemShortcutSnapshot.appleDefaults.shortcuts, isLive: false))
-        // D-004: the recording default collides with macOS's own screenshot shortcut.
-        #expect(validator.issue(for: defaults.recordingShortcut, replacing: .recording, in: defaults) == .systemShortcut(verified: false))
+        let systemScreenshot = KeyCombo(keyCode: KeyCombo.keyCode3, modifiers: [.command, .shift])
+        // D-004: ⌘⇧9 is the recording default so it no longer collides with macOS ⌘⇧3.
+        #expect(validator.issue(for: systemScreenshot, replacing: .recording, in: defaults) == .systemShortcut(verified: false))
+        #expect(validator.issue(for: defaults.recordingShortcut, replacing: .recording, in: defaults) == nil)
         #expect(validator.issue(for: defaults.screenshotShortcut, replacing: .screenshot, in: defaults) == nil)
         #expect(validator.issue(for: defaults.quickCopyShortcut, replacing: .quickCopy, in: defaults) == nil)
     }

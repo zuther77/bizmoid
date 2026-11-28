@@ -6,7 +6,7 @@ struct AppSettingsTests {
         let settings = AppSettings()
         #expect(settings.version == AppSettings.currentVersion)
         #expect(settings.screenshotShortcut == KeyCombo(keyCode: KeyCombo.keyCode8, modifiers: [.command, .shift]))
-        #expect(settings.recordingShortcut == KeyCombo(keyCode: KeyCombo.keyCode3, modifiers: [.command, .shift]))
+        #expect(settings.recordingShortcut == KeyCombo(keyCode: KeyCombo.keyCode9, modifiers: [.command, .shift]))
         #expect(settings.quickCopyShortcut == KeyCombo(keyCode: KeyCombo.keyCodeH, modifiers: [.command, .shift]))
         #expect(settings.ocrRecognitionLevel == .accurate)
         #expect(settings.ocrLanguages.isEmpty)

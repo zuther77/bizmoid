@@ -26,6 +26,8 @@ struct KeyCombo: Hashable, Codable, Sendable {
     static let keyCode2: UInt16 = 19
     static let keyCode3: UInt16 = 20
     static let keyCode8: UInt16 = 28
+    /// ANSI `9` (Carbon `kVK_ANSI_9`).
+    static let keyCode9: UInt16 = 25
 }
 
 enum OCRRecognitionLevel: String, Codable, CaseIterable, Sendable {
@@ -162,7 +164,7 @@ struct AppSettings: Equatable, Codable, Sendable {
 
     // Shortcuts (Settings > Shortcuts). Defaults follow PRD §5 and are conflict-checked in M1.
     var screenshotShortcut = KeyCombo(keyCode: KeyCombo.keyCode8, modifiers: [.command, .shift])
-    var recordingShortcut = KeyCombo(keyCode: KeyCombo.keyCode3, modifiers: [.command, .shift])
+    var recordingShortcut = KeyCombo(keyCode: KeyCombo.keyCode9, modifiers: [.command, .shift])
     var quickCopyShortcut = KeyCombo(keyCode: KeyCombo.keyCodeH, modifiers: [.command, .shift])
 
     // OCR (Settings > OCR)
@@ -218,7 +220,7 @@ struct AppSettings: Equatable, Codable, Sendable {
     /// Quick Copy history is off by default (PRD FR-O04).
     var saveQuickCopyToHistory = false
     /// When false (default), the assistant and frozen capture use `sharingType = .none` so macOS
-    /// screenshots/recordings skip them. Turn on for demos so ⌘⇧3/4/5 can capture the workspace.
+    /// screenshots/recordings skip them. Turn on for demos so macOS ⌘⇧3/4/5 can capture the workspace.
     var allowWorkspaceScreenCapture = false
 
     static let overlayDimRange: ClosedRange<Double> = 0.30...0.40
