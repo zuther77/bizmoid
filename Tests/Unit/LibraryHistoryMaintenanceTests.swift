@@ -30,7 +30,7 @@ struct LibraryHistoryMaintenanceTests {
     @Test func purgeMissingOnlyRemovesAbsentFiles() throws {
         let store = EphemeralLibraryStore()
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-purge-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-purge-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let present = dir.appendingPathComponent("present.png")

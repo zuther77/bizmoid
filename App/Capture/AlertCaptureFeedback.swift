@@ -2,7 +2,7 @@ import AppKit
 
 /// Shows capture problems that need an answer in a standard alert, and short results in a toast.
 /// Permission problems add the two actions that actually fix them: open the Screen Recording pane, and relaunch
-/// captAI (macOS applies a Screen Recording grant only to processes started afterwards, KI-005).
+/// bizmoid (macOS applies a Screen Recording grant only to processes started afterwards, KI-005).
 @MainActor
 final class AlertCaptureFeedback: CaptureFeedback {
     private let opener: any URLOpening
@@ -27,7 +27,7 @@ final class AlertCaptureFeedback: CaptureFeedback {
         let permissionKind = Self.permissionKind(for: error)
         if let permissionKind {
             alert.addButton(withTitle: "Open System Settings")
-            alert.addButton(withTitle: "Relaunch captAI")
+            alert.addButton(withTitle: "Relaunch bizmoid")
             alert.addButton(withTitle: "Cancel")
             NSApp.activate()
             switch alert.runModal() {

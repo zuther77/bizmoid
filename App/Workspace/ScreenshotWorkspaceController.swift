@@ -68,7 +68,7 @@ final class ScreenshotWorkspaceController: ScreenshotWorkspacePresenting {
                     into: library
                 )
                 onLibraryChanged?()
-                NotificationCenter.default.post(name: .captAILibraryDidChange, object: nil)
+                NotificationCenter.default.post(name: .bizmoidLibraryDidChange, object: nil)
             } catch {
                 diagnostics.error(.windows, "library.upsertFailed", error: error as? AppError ?? .libraryFailed)
             }
@@ -266,7 +266,7 @@ final class ScreenshotWorkspaceController: ScreenshotWorkspacePresenting {
     }
 
     /// Lets macOS screenshot/recording tools include the workspace when enabled in Privacy settings.
-    /// captAI’s own captures still exclude these windows by ID.
+    /// bizmoid’s own captures still exclude these windows by ID.
     func applyScreenSharing(allowCapture: Bool) {
         let sharing: NSWindow.SharingType = allowCapture ? .readOnly : .none
         assistant?.sharingType = sharing
@@ -334,7 +334,7 @@ final class ScreenshotWorkspaceController: ScreenshotWorkspacePresenting {
                 embedding: embedding
             )
             onLibraryChanged?()
-            NotificationCenter.default.post(name: .captAILibraryDidChange, object: nil)
+            NotificationCenter.default.post(name: .bizmoidLibraryDidChange, object: nil)
         } catch {
             diagnostics.error(.windows, "library.persistFailed", error: error as? AppError ?? .libraryFailed)
         }

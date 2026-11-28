@@ -4,7 +4,7 @@ import Testing
 struct LibrarySearchTests {
     private func tempStore() throws -> SQLiteLibraryStore {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-search-tests-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-search-tests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return try SQLiteLibraryStore(url: dir.appendingPathComponent("library.sqlite"))
     }
@@ -17,7 +17,7 @@ struct LibrarySearchTests {
         CaptureAssetRecord(
             id: id,
             kind: kind,
-            filePath: "/tmp/captAI-tests/\(id.rawValue.uuidString).png",
+            filePath: "/tmp/bizmoid-tests/\(id.rawValue.uuidString).png",
             creationTime: created,
             widthPx: 100,
             heightPx: 80,
@@ -96,7 +96,7 @@ struct LibrarySearchTests {
 
     @Test func legacyDatabaseMigratesToSearchSchema() throws {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-search-migrate-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-search-migrate-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent("library.sqlite")
         let first = try SQLiteLibraryStore(url: url)

@@ -26,7 +26,7 @@ struct OpenIDTokenVerifierTests {
         let secrets = MemorySecretStore()
         let store = FileChatGPTSessionStore(
             secrets: secrets,
-            hostFileURL: FileManager.default.temporaryDirectory.appendingPathComponent("captAI-host-\(UUID().uuidString).json")
+            hostFileURL: FileManager.default.temporaryDirectory.appendingPathComponent("bizmoid-host-\(UUID().uuidString).json")
         )
         let host = try store.hostID()
         #expect(host.hasPrefix("urn:uuid:"))

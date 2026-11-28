@@ -13,7 +13,7 @@ struct ShortcutsSettingsPane: View {
                     ShortcutRow(mode: mode, model: model, shortcuts: shortcuts)
                 }
             } footer: {
-                Text("Global shortcuts work while captAI is in the background. Screenshot is active now. Quick Copy and Recording are checked for conflicts already and switch on when those features arrive.")
+                Text("Global shortcuts work while bizmoid is in the background. Screenshot is active now. Quick Copy and Recording are checked for conflicts already and switch on when those features arrive.")
             }
             Section {
                 Button("Restore Defaults") {

@@ -13,7 +13,7 @@ struct PrivacySettingsPane: View {
             } header: {
                 Text("System permissions")
             } footer: {
-                Text("captAI asks for a permission only when you choose Request Access here or first use a feature that needs it.")
+                Text("bizmoid asks for a permission only when you choose Request Access here or first use a feature that needs it.")
             }
 
             Section {
@@ -42,7 +42,7 @@ struct PrivacySettingsPane: View {
             } footer: {
                 Text(model.settings.cloudConsentPolicy == .allowWithoutAsking
                     ? "Screenshots go to the selected cloud provider without a prompt. Turn this off to be asked first, or choose Never send."
-                    : "When a cloud provider is selected, captAI asks before anything leaves this Mac, unless you turn on the toggle above.")
+                    : "When a cloud provider is selected, bizmoid asks before anything leaves this Mac, unless you turn on the toggle above.")
             }
 
             Section {
@@ -67,7 +67,7 @@ struct PrivacySettingsPane: View {
                 Text("Workspace capture")
             } footer: {
                 Text(model.settings.allowWorkspaceScreenCapture
-                    ? "macOS screenshot and screen-recording tools can include the frozen capture and assistant. captAI’s own captures still leave them out."
+                    ? "macOS screenshot and screen-recording tools can include the frozen capture and assistant. bizmoid’s own captures still leave them out."
                     : "Off by default. The frozen capture and assistant stay out of macOS screenshots and recordings (⌘⇧3 / ⌘⇧4 / ⌘⇧5).")
             }
         }

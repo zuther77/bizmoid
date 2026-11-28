@@ -98,8 +98,8 @@ final class LoopbackAuthServer: @unchecked Sendable {
             let redirect = URL(string: "http://127.0.0.1:\(port)\(self.path)")!
             self.respond(connection, status: 200, body: """
                 <!doctype html><html><body style="font-family:system-ui;padding:2rem">
-                <h1>captAI is connected</h1>
-                <p>You can close this window and return to captAI.</p>
+                <h1>bizmoid is connected</h1>
+                <p>You can close this window and return to bizmoid.</p>
                 </body></html>
                 """)
             self.lock.withLock {

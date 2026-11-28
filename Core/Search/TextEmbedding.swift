@@ -1,6 +1,6 @@
 import Foundation
 
-/// Produces dense vectors for semantic library search. Implementations are adapters — captAI does not
+/// Produces dense vectors for semantic library search. Implementations are adapters — bizmoid does not
 /// ship model weights in the app bundle (D-034).
 protocol TextEmbedding: Sendable {
     /// Stable id persisted with vectors so a model change can trigger reindex.

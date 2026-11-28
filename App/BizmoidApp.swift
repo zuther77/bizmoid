@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct CaptAIApp: App {
+struct BizmoidApp: App {
     @State private var environment: AppEnvironment
 
     init() {
@@ -26,7 +26,7 @@ struct CaptAIApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("captAI", systemImage: "camera.viewfinder") {
+        MenuBarExtra("bizmoid", systemImage: "camera.viewfinder") {
             MenuBarContent(
                 settings: environment.settings,
                 permissions: environment.permissions,

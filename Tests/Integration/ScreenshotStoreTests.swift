@@ -10,7 +10,7 @@ struct ScreenshotStoreTests {
     ]).captureSelection(forSelection: CGRect(x: 100, y: 600, width: 200, height: 100))!
 
     private func makeFolder() throws -> URL {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("captAI-store-\(UUID().uuidString)", isDirectory: true)
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("bizmoid-store-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
     }

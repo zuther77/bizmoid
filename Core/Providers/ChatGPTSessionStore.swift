@@ -25,7 +25,7 @@ struct FileChatGPTSessionStore: ChatGPTSessionStore {
     static func defaultHostFileURL() -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        return base.appendingPathComponent("captAI", isDirectory: true)
+        return base.appendingPathComponent("bizmoid", isDirectory: true)
             .appendingPathComponent("chatgpt-host.json")
     }
 

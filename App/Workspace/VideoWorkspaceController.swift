@@ -234,7 +234,7 @@ final class VideoWorkspaceController {
                 embedding: embedding
             )
             onLibraryChanged?()
-            NotificationCenter.default.post(name: .captAILibraryDidChange, object: nil)
+            NotificationCenter.default.post(name: .bizmoidLibraryDidChange, object: nil)
         } catch {
             diagnostics.error(.windows, "video.persistFailed", error: error as? AppError ?? .libraryFailed)
         }

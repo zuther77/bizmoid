@@ -33,7 +33,7 @@ struct ChatGPTSession: Equatable, Codable, Sendable {
 }
 
 enum ChatGPTAuth {
-    static let appName = "captAI"
+    static let appName = "bizmoid"
     static let dynamicClientID = "dynamic_agent_client"
     static let issuer = "https://auth.openai.com"
     static let authorizeURL = URL(string: "https://auth.openai.com/api/accounts/authorize")!

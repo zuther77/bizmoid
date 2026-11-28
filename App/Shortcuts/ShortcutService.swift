@@ -12,7 +12,7 @@ enum ShortcutRegistrationError: Error, Equatable, Sendable {
     case failed(status: Int32)
 }
 
-/// Registers system-wide keyboard shortcuts that fire while captAI is in the background.
+/// Registers system-wide keyboard shortcuts that fire while bizmoid is in the background.
 /// The AppKit implementation is `MacShortcutService`; tests use a fake so no real hotkey is registered.
 @MainActor
 protocol ShortcutService: AnyObject {

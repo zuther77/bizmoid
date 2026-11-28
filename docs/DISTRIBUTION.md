@@ -1,10 +1,10 @@
 # Distribution (M10)
 
-captAI ships as a **Developer ID signed, notarized DMG** attached to **GitHub Releases** (D-003). App Store / sandboxed packaging is out of scope.
+bizmoid ships as a **Developer ID signed, notarized DMG** attached to **GitHub Releases** (D-003). App Store / sandboxed packaging is out of scope.
 
 ## Versioning
 
-- Marketing version: `MARKETING_VERSION` in `captAI.xcodeproj` (currently `0.1.0`).
+- Marketing version: `MARKETING_VERSION` in `bizmoid.xcodeproj` (currently `0.1.0`).
 - Build number: `CURRENT_PROJECT_VERSION` (integer; bump for every distributed build).
 - `AppVersion.displayString` reads these from the bundle at runtime.
 
@@ -17,10 +17,10 @@ captAI ships as a **Developer ID signed, notarized DMG** attached to **GitHub Re
 ## Release checklist (GitHub Releases DMG)
 
 1. Bump `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` as needed.
-2. `CAPTAI_DISABLE_SWIFT_SANDBOX=1 ./scripts/test.sh all` on a real Mac (unit, integration, UI).
+2. `BIZMOID_DISABLE_SWIFT_SANDBOX=1 ./scripts/test.sh all` on a real Mac (unit, integration, UI).
 3. Archive in Xcode (Release, **Developer ID Application**).
 4. Notarize and staple (`xcrun notarytool` / `stapler`) for Gatekeeper.
-5. Package: `./scripts/package-dmg.sh /path/to/notarized/captAI.app` → `dist/captAI-<version>.dmg`.
+5. Package: `./scripts/package-dmg.sh /path/to/notarized/bizmoid.app` → `dist/bizmoid-<version>.dmg`.
 6. Create a GitHub Release for the version tag and attach the DMG (and checksum if desired).
 7. Smoke-test the notarized app from the DMG on a clean Mac: launch, Screen Recording prompt, Quick Copy without a provider, Library search offline.
 8. Note remaining items from `docs/KNOWN_ISSUES.md` in the release notes.

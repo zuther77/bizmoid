@@ -22,11 +22,11 @@ struct FileSettingsStore: SettingsStore {
         self.fileURL = fileURL
     }
 
-    /// `~/Library/Application Support/captAI/settings.json`
+    /// `~/Library/Application Support/bizmoid/settings.json`
     static func defaultFileURL() -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        return base.appendingPathComponent("captAI", isDirectory: true)
+        return base.appendingPathComponent("bizmoid", isDirectory: true)
             .appendingPathComponent("settings.json")
     }
 

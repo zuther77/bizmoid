@@ -32,11 +32,11 @@ final class SQLiteLibraryStore: LibraryStore, @unchecked Sendable {
         }
     }
 
-    /// `~/Library/Application Support/captAI/library.sqlite`
+    /// `~/Library/Application Support/bizmoid/library.sqlite`
     static func defaultURL() -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        return base.appendingPathComponent("captAI", isDirectory: true)
+        return base.appendingPathComponent("bizmoid", isDirectory: true)
             .appendingPathComponent("library.sqlite")
     }
 

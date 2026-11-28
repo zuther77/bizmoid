@@ -8,7 +8,7 @@ struct CaptureCoordinatorTests {
     private static let display = DisplayDescriptor(id: DisplayID(1), frame: CGRect(x: 0, y: 0, width: 1440, height: 900), backingScale: 2)
     private static let layout = DisplayLayout(displays: [display])
     private static let selection = layout.captureSelection(forSelection: CGRect(x: 100, y: 600, width: 200, height: 100))!
-    private static let defaultFolder = URL(fileURLWithPath: "/tmp/captAI-tests/default", isDirectory: true)
+    private static let defaultFolder = URL(fileURLWithPath: "/tmp/bizmoid-tests/default", isDirectory: true)
 
     private struct Harness {
         let coordinator: CaptureCoordinator
@@ -103,10 +103,10 @@ struct CaptureCoordinatorTests {
 
     @Test func aConfiguredScreenshotFolderIsUsed() async throws {
         var settings = AppSettings()
-        settings.screenshotFolderPath = "/tmp/captAI-tests/custom"
+        settings.screenshotFolderPath = "/tmp/bizmoid-tests/custom"
         let h = makeHarness(settings: settings)
         await h.coordinator.startScreenshot()
-        #expect(try #require(h.store.recordedSaves.first).folder.path == "/tmp/captAI-tests/custom")
+        #expect(try #require(h.store.recordedSaves.first).folder.path == "/tmp/bizmoid-tests/custom")
     }
 
     @Test func aBlankCaptureIsSavedButFlagged() async {

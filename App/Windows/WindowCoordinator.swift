@@ -1,6 +1,6 @@
 import Observation
 
-/// Every window captAI can show. M0 only has Settings; later milestones add the library,
+/// Every window bizmoid can show. M0 only has Settings; later milestones add the library,
 /// assistant panels and recording HUD here so one coordinator owns window lifecycle.
 enum WindowKind: Hashable, Sendable {
     case settings

@@ -64,7 +64,7 @@ struct MenuBarContent: View {
 
             Divider()
 
-            Button("Quit captAI") { NSApplication.shared.terminate(nil) }
+            Button("Quit bizmoid") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q", modifiers: .command)
         }
         .onAppear { permissions.refresh() }

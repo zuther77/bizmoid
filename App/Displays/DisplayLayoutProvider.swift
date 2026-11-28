@@ -3,7 +3,7 @@ import Foundation
 
 extension NSScreen {
     /// The `CGDirectDisplayID` AppKit reports for this screen.
-    var captAIDisplayID: DisplayID? {
+    var bizmoidDisplayID: DisplayID? {
         guard let number = deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else { return nil }
         return DisplayID(number.uint32Value)
     }
@@ -14,7 +14,7 @@ extension NSScreen {
 struct DisplayLayoutProvider {
     func currentLayout() -> DisplayLayout {
         let displays = NSScreen.screens.compactMap { screen -> DisplayDescriptor? in
-            guard let id = screen.captAIDisplayID else { return nil }
+            guard let id = screen.bizmoidDisplayID else { return nil }
             // `frame` is in AppKit global coordinates (bottom-left origin, primary display at the origin).
             return DisplayDescriptor(id: id, frame: screen.frame, backingScale: screen.backingScaleFactor)
         }

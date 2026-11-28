@@ -28,7 +28,7 @@ struct AssistantView: View {
         .onExitCommand { model.requestClose() }
         .onAppear { composerFocused = true }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("captAI assistant")
+        .accessibilityLabel("bizmoid assistant")
         .accessibilityIdentifier("workspace.assistant")
     }
 
@@ -39,7 +39,7 @@ struct AssistantView: View {
             Image(systemName: "camera.viewfinder")
                 .font(.headline)
                 .accessibilityHidden(true)
-            Text("captAI").font(.headline)
+            Text("bizmoid").font(.headline)
             Text("Screenshot")
                 .font(.caption.weight(.medium))
                 .padding(.horizontal, 8)

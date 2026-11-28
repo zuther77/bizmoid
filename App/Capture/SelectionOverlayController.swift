@@ -61,7 +61,7 @@ final class SelectionOverlayController: SelectionOverlayPresenting {
         previousApplication = (frontmost?.processIdentifier == ProcessInfo.processInfo.processIdentifier) ? nil : frontmost
 
         for display in layout.displays {
-            guard let screen = NSScreen.screens.first(where: { $0.captAIDisplayID == display.id }) else { continue }
+            guard let screen = NSScreen.screens.first(where: { $0.bizmoidDisplayID == display.id }) else { continue }
             let panel = SelectionOverlayPanel(
                 contentRect: display.frame,
                 styleMask: [.borderless, .nonactivatingPanel],

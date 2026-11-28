@@ -1,4 +1,4 @@
-# captAI — Product Requirements Document
+# bizmoid — Product Requirements Document
 
 **Version:** 1.0 MVP baseline  
 **Date:** 17 November 2026  
@@ -7,7 +7,7 @@
 **Audience:** Product owner, designer, coding agent, QA
 
 ## 1. Executive summary
-captAI is a native, local-first macOS utility for capturing a screen region or recording a region/display and discussing it with an AI assistant in an adjacent floating panel. It also provides instant, offline text copying from the screen without invoking an AI model. The experience follows macOS native selection behavior: shortcut → dim desktop → select → capture → show context-aware assistant or copy text. Users can use their own API keys, compatible custom endpoints, or local Ollama vision models; ChatGPT-account-based access is conditional on integration availability and eligibility, not assumed for the MVP release.
+bizmoid is a native, local-first macOS utility for capturing a screen region or recording a region/display and discussing it with an AI assistant in an adjacent floating panel. It also provides instant, offline text copying from the screen without invoking an AI model. The experience follows macOS native selection behavior: shortcut → dim desktop → select → capture → show context-aware assistant or copy text. Users can use their own API keys, compatible custom endpoints, or local Ollama vision models; ChatGPT-account-based access is conditional on integration availability and eligibility, not assumed for the MVP release.
 
 **Product promise:** Understand, discuss, annotate, search, and reuse what's on your screen without breaking your workflow or unnecessarily uploading content.
 
@@ -108,7 +108,7 @@ captAI is a native, local-first macOS utility for capturing a screen region or r
 - FR-C01: Register three independent customizable global shortcuts; detect and explain OS/app conflicts.
 - FR-C02: Fullscreen overlay per display with dim outside selection; selection clear and border visible on light/dark backgrounds.
 - FR-C03: Esc cancels; dragging works in all directions; subminimum regions show guidance; handle multiple monitors, display scaling, Spaces, menu bar, Dock.
-- FR-C04: Exclude captAI overlays/panels from captured imagery where supported; never capture sensitive app content without OS permission.
+- FR-C04: Exclude bizmoid overlays/panels from captured imagery where supported; never capture sensitive app content without OS permission.
 - FR-C05: Position assistant next to selected bounds with screen-aware collision avoidance; drag/resize/pin/close; frozen overlay may be hidden or detached.
 - AC-C01: Selecting any quadrant opens assistant fully on-screen; cancel leaves no capture or ghost overlay.
 - AC-C02: Changing active display resolution does not corrupt saved pixel-region coordinates.
@@ -186,7 +186,7 @@ captAI is a native, local-first macOS utility for capturing a screen region or r
 - Optional cross-device sync, richer search embeddings and model management.
 
 ## 11. Open decisions for implementation
-- Confirm product name/trademark before distribution; "captAI" is a working name.
+- Confirm product name/trademark before distribution; "bizmoid" is a working name.
 - Validate macOS 26+ market reach against support expectations.
 - Confirm native shortcut set does not collide with user-configured OS shortcuts; ship sensible editable defaults.
 - Validate supported hosted providers, video modalities, OAuth eligibility, and custom endpoint compatibility at build time; disable unsupported rather than silently degrade.

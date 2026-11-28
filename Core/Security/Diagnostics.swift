@@ -91,7 +91,7 @@ struct Diagnostics: Sendable {
 }
 
 struct OSLogDiagnosticsSink: DiagnosticsSink {
-    private static let subsystem = Bundle.main.bundleIdentifier ?? "app.captai.captAI"
+    private static let subsystem = Bundle.main.bundleIdentifier ?? "app.bizmoid.bizmoid"
 
     func record(_ event: DiagnosticEvent) {
         let logger = Logger(subsystem: Self.subsystem, category: event.category.rawValue)

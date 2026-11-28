@@ -1,6 +1,6 @@
 import Foundation
 
-/// System permissions captAI may need over its lifetime. Only `screenCapture` is needed before M7.
+/// System permissions bizmoid may need over its lifetime. Only `screenCapture` is needed before M7.
 enum PermissionKind: String, CaseIterable, Codable, Sendable, Identifiable {
     case screenCapture
     case microphone

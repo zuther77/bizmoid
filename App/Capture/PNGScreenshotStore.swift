@@ -9,12 +9,12 @@ struct PNGScreenshotStore: ScreenshotStoring {
     static func defaultFolder() -> URL {
         let pictures = FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask).first
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Pictures")
-        return pictures.appendingPathComponent("captAI", isDirectory: true)
+        return pictures.appendingPathComponent("bizmoid", isDirectory: true)
     }
 
     func save(_ capture: CapturedImage, in folder: URL) throws(AppError) -> URL {
         let manager = FileManager.default
-        let temporary = folder.appendingPathComponent(".captAI-\(UUID().uuidString).tmp")
+        let temporary = folder.appendingPathComponent(".bizmoid-\(UUID().uuidString).tmp")
         do {
             try manager.createDirectory(at: folder, withIntermediateDirectories: true)
             guard let destination = CGImageDestinationCreateWithURL(
@@ -32,12 +32,12 @@ struct PNGScreenshotStore: ScreenshotStoring {
         }
     }
 
-    /// "captAI 2026-11-18 at 14.05.09.png", with " 2", " 3", ... appended if that name is taken.
+    /// "bizmoid 2026-11-18 at 14.05.09.png", with " 2", " 3", ... appended if that name is taken.
     static func availableURL(in folder: URL, for date: Date) -> URL {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        let base = "captAI \(formatter.string(from: date))"
+        let base = "bizmoid \(formatter.string(from: date))"
         var candidate = folder.appendingPathComponent("\(base).png")
         var counter = 2
         while FileManager.default.fileExists(atPath: candidate.path) {

@@ -31,7 +31,7 @@ struct RecordingStateMachineTests {
         #expect(machine.handle(.stop) == .transitioned)
         #expect(machine.phase == .stopping)
 
-        let url = URL(fileURLWithPath: "/tmp/captAI-tests/clip.mov")
+        let url = URL(fileURLWithPath: "/tmp/bizmoid-tests/clip.mov")
         #expect(machine.handle(.finalizeSucceeded(url)) == .transitioned)
         #expect(machine.phase == .saved(url))
         #expect(machine.isTerminal)
@@ -63,7 +63,7 @@ struct RecordingStateMachineTests {
         #expect(machine.handle(.stop) == .ignored)
         #expect(machine.phase == .stopping)
 
-        let url = URL(fileURLWithPath: "/tmp/captAI-tests/dup-stop.mov")
+        let url = URL(fileURLWithPath: "/tmp/bizmoid-tests/dup-stop.mov")
         #expect(machine.handle(.finalizeSucceeded(url)) == .transitioned)
         #expect(machine.phase == .saved(url))
     }

@@ -4,7 +4,7 @@ import Testing
 /// The Keychain wrapper. Each test uses its own service name, so it never touches a real provider key.
 struct SecretStoreTests {
     private static func isolatedStore() -> KeychainSecretStore {
-        KeychainSecretStore(service: "app.captai.captAI.tests.\(UUID().uuidString)")
+        KeychainSecretStore(service: "app.bizmoid.bizmoid.tests.\(UUID().uuidString)")
     }
 
     @Test func aMissingSecretReadsAsNil() throws {

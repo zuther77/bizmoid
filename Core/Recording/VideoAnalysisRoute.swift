@@ -1,6 +1,6 @@
 import Foundation
 
-/// How captAI will analyze a saved recording for a given provider capability set (plan M8).
+/// How bizmoid will analyze a saved recording for a given provider capability set (plan M8).
 enum VideoAnalysisRoute: Equatable, Sendable {
     /// Provider accepts the movie file (or a supported video container) directly.
     case nativeVideo

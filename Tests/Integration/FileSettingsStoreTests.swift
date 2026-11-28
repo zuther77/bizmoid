@@ -5,7 +5,7 @@ import Testing
 struct FileSettingsStoreTests {
     private func makeDirectory() throws -> URL {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-tests-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-tests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }
@@ -93,7 +93,7 @@ struct FileSettingsStoreTests {
 
     @Test func defaultLocationIsInsideApplicationSupport() {
         let url = FileSettingsStore.defaultFileURL()
-        #expect(url.path.contains("Application Support/captAI"))
+        #expect(url.path.contains("Application Support/bizmoid"))
         #expect(url.lastPathComponent == "settings.json")
     }
 

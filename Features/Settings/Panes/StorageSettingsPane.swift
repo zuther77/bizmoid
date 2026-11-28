@@ -14,7 +14,7 @@ struct StorageSettingsPane: View {
             Section {
                 LabeledContent("Screenshots") {
                     HStack {
-                        Text(folderDisplay(model.settings.screenshotFolderPath, defaultLabel: "Default (~/Pictures/captAI)"))
+                        Text(folderDisplay(model.settings.screenshotFolderPath, defaultLabel: "Default (~/Pictures/bizmoid)"))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                             .truncationMode(.middle)
@@ -29,7 +29,7 @@ struct StorageSettingsPane: View {
                 }
                 LabeledContent("Recordings") {
                     HStack {
-                        Text(folderDisplay(model.settings.recordingFolderPath, defaultLabel: "Default (~/Movies/captAI)"))
+                        Text(folderDisplay(model.settings.recordingFolderPath, defaultLabel: "Default (~/Movies/bizmoid)"))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                             .truncationMode(.middle)
@@ -42,8 +42,8 @@ struct StorageSettingsPane: View {
                         }
                     }
                 }
-                LabeledContent("History library", value: "Application Support / captAI / library.sqlite")
-                LabeledContent("Settings file", value: "Application Support / captAI / settings.json")
+                LabeledContent("History library", value: "Application Support / bizmoid / library.sqlite")
+                LabeledContent("Settings file", value: "Application Support / bizmoid / settings.json")
             } footer: {
                 Text("Quick Copy never saves screenshots or history. Changing a folder only affects new files; existing files stay where they are.")
             }
@@ -124,7 +124,7 @@ struct StorageSettingsPane: View {
                 ? "No missing-file entries found."
                 : "Removed \(removed) missing-file \(removed == 1 ? "entry" : "entries")."
             onLibraryChanged?()
-            NotificationCenter.default.post(name: .captAILibraryDidChange, object: nil)
+            NotificationCenter.default.post(name: .bizmoidLibraryDidChange, object: nil)
         } catch {
             lastMaintenanceMessage = "Could not purge missing files."
         }
@@ -133,7 +133,7 @@ struct StorageSettingsPane: View {
     private func confirmClearAll() {
         guard libraryStore != nil else { return }
         let alert = NSAlert()
-        alert.messageText = "Clear all captAI history?"
+        alert.messageText = "Clear all bizmoid history?"
         alert.informativeText = "This permanently deletes every library capture, conversation, annotation, search index, and media file on disk."
         alert.alertStyle = .warning
         alert.addButton(withTitle: "Clear All History")
@@ -143,7 +143,7 @@ struct StorageSettingsPane: View {
             let removed = try LibraryHistoryMaintenance.clearAll(in: libraryStore)
             lastMaintenanceMessage = "Cleared \(removed) \(removed == 1 ? "capture" : "captures")."
             onLibraryChanged?()
-            NotificationCenter.default.post(name: .captAILibraryDidChange, object: nil)
+            NotificationCenter.default.post(name: .bizmoidLibraryDidChange, object: nil)
         } catch {
             lastMaintenanceMessage = "Could not clear history."
         }

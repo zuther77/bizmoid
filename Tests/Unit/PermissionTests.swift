@@ -32,7 +32,7 @@ struct PermissionMappingTests {
     }
 
     @Test func userDefaultsLedgerPersistsInItsOwnSuite() throws {
-        let suite = "captAI.tests.ledger.\(UUID().uuidString)"
+        let suite = "bizmoid.tests.ledger.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let ledger = UserDefaultsPermissionRequestLedger(defaults: defaults)

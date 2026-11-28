@@ -18,7 +18,7 @@ struct WorkspaceLibrarySyncTests {
         try WorkspaceLibrarySync.upsertCapture(
             id: assetID,
             metadata: metadata,
-            fileURL: URL(fileURLWithPath: "/tmp/captAI-tests/a.png"),
+            fileURL: URL(fileURLWithPath: "/tmp/bizmoid-tests/a.png"),
             into: store
         )
 

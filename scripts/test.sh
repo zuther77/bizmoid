@@ -8,10 +8,10 @@ source "$(dirname "$0")/common.sh"
 SUITE="${1:-fast}"
 ONLY=()
 case "$SUITE" in
-  unit)        ONLY=(-only-testing:captAIUnitTests) ;;
-  integration) ONLY=(-only-testing:captAIIntegrationTests) ;;
-  ui)          ONLY=(-only-testing:captAIUITests) ;;
-  fast)        ONLY=(-only-testing:captAIUnitTests -only-testing:captAIIntegrationTests) ;;
+  unit)        ONLY=(-only-testing:bizmoidUnitTests) ;;
+  integration) ONLY=(-only-testing:bizmoidIntegrationTests) ;;
+  ui)          ONLY=(-only-testing:bizmoidUITests) ;;
+  fast)        ONLY=(-only-testing:bizmoidUnitTests -only-testing:bizmoidIntegrationTests) ;;
   all)         ;;
   *) echo "Unknown suite: $SUITE (use unit|integration|ui|fast|all)" >&2; exit 2 ;;
 esac

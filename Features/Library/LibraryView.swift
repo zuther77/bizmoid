@@ -83,7 +83,7 @@ struct LibraryView: View {
             }
         }
         .onAppear { model.refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: .captAILibraryDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .bizmoidLibraryDidChange)) { _ in
             model.refresh()
         }
         .accessibilityIdentifier("library.window.content")

@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "7FA8DFC10B31ABEFE0519C34"
-               BuildableName = "captAI.app"
-               BlueprintName = "captAI"
-               ReferencedContainer = "container:captAI.xcodeproj">
+               BuildableName = "bizmoid.app"
+               BlueprintName = "bizmoid"
+               ReferencedContainer = "container:bizmoid.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -31,9 +31,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "7FA8DFC10B31ABEFE0519C34"
-            BuildableName = "captAI.app"
-            BlueprintName = "captAI"
-            ReferencedContainer = "container:captAI.xcodeproj">
+            BuildableName = "bizmoid.app"
+            BlueprintName = "bizmoid"
+            ReferencedContainer = "container:bizmoid.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -42,9 +42,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "68D61EB564B7A915B9BF08A0"
-               BuildableName = "captAIUnitTests.xctest"
-               BlueprintName = "captAIUnitTests"
-               ReferencedContainer = "container:captAI.xcodeproj">
+               BuildableName = "bizmoidUnitTests.xctest"
+               BlueprintName = "bizmoidUnitTests"
+               ReferencedContainer = "container:bizmoid.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -52,9 +52,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "7DE4ED4A5B6AFF4FFAAD2D0F"
-               BuildableName = "captAIIntegrationTests.xctest"
-               BlueprintName = "captAIIntegrationTests"
-               ReferencedContainer = "container:captAI.xcodeproj">
+               BuildableName = "bizmoidIntegrationTests.xctest"
+               BlueprintName = "bizmoidIntegrationTests"
+               ReferencedContainer = "container:bizmoid.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -62,9 +62,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "8421CB6027D8682C174C12C9"
-               BuildableName = "captAIUITests.xctest"
-               BlueprintName = "captAIUITests"
-               ReferencedContainer = "container:captAI.xcodeproj">
+               BuildableName = "bizmoidUITests.xctest"
+               BlueprintName = "bizmoidUITests"
+               ReferencedContainer = "container:bizmoid.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -84,9 +84,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "7FA8DFC10B31ABEFE0519C34"
-            BuildableName = "captAI.app"
-            BlueprintName = "captAI"
-            ReferencedContainer = "container:captAI.xcodeproj">
+            BuildableName = "bizmoid.app"
+            BlueprintName = "bizmoid"
+            ReferencedContainer = "container:bizmoid.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -101,9 +101,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "7FA8DFC10B31ABEFE0519C34"
-            BuildableName = "captAI.app"
-            BlueprintName = "captAI"
-            ReferencedContainer = "container:captAI.xcodeproj">
+            BuildableName = "bizmoid.app"
+            BlueprintName = "bizmoid"
+            ReferencedContainer = "container:bizmoid.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

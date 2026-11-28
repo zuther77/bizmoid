@@ -5,7 +5,7 @@ import Foundation
 /// system calls so every branch is unit-testable without prompts.
 enum PermissionMapping {
     /// `CGPreflightScreenCaptureAccess()` only reports granted / not granted. It cannot tell "never asked"
-    /// from "declined", so captAI remembers whether it has ever asked (see ``PermissionRequestLedger``).
+    /// from "declined", so bizmoid remembers whether it has ever asked (see ``PermissionRequestLedger``).
     static func screenCapture(preflightGranted: Bool, hasRequestedBefore: Bool) -> PermissionStatus {
         if preflightGranted { return .granted }
         return hasRequestedBefore ? .denied : .notDetermined
@@ -22,7 +22,7 @@ enum PermissionMapping {
     }
 }
 
-/// Remembers whether captAI has ever prompted for a permission.
+/// Remembers whether bizmoid has ever prompted for a permission.
 protocol PermissionRequestLedger: Sendable {
     func hasRequested(_ kind: PermissionKind) -> Bool
     func markRequested(_ kind: PermissionKind)

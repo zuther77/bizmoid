@@ -31,7 +31,7 @@ final class AppKitManagedWindow: NSObject, ManagedWindow, NSWindowDelegate {
     }
 
     func present() {
-        // captAI is a menu-bar agent (LSUIElement), so it must activate itself to bring a window forward.
+        // bizmoid is a menu-bar agent (LSUIElement), so it must activate itself to bring a window forward.
         NSApp.activate()
         if window.isMiniaturized { window.deminiaturize(nil) }
         window.makeKeyAndOrderFront(nil)
@@ -66,11 +66,11 @@ struct AppKitWindowFactory: WindowFactory {
         switch kind {
         case .settings:
             return AppKitManagedWindow(
-                title: "captAI Settings",
+                title: "bizmoid Settings",
                 identifier: "settings.window",
                 size: NSSize(width: 720, height: 480),
                 minSize: NSSize(width: 640, height: 420),
-                autosaveName: "captAI.settingsWindow",
+                autosaveName: "bizmoid.settingsWindow",
                 content: SettingsView(
                     navigation: navigation,
                     model: settings,
@@ -89,11 +89,11 @@ struct AppKitWindowFactory: WindowFactory {
                 diagnostics: diagnostics
             )
             return AppKitManagedWindow(
-                title: "captAI Library",
+                title: "bizmoid Library",
                 identifier: "library.window",
                 size: NSSize(width: 860, height: 560),
                 minSize: NSSize(width: 720, height: 420),
-                autosaveName: "captAI.libraryWindow",
+                autosaveName: "bizmoid.libraryWindow",
                 content: LibraryView(model: model)
             )
         }

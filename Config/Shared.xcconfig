@@ -1,4 +1,4 @@
-// Shared build settings for every captAI target.
+// Shared build settings for every bizmoid target.
 // Optional per-developer overrides (signing team) live in Local.xcconfig, which is gitignored.
 
 MACOSX_DEPLOYMENT_TARGET = 27.0

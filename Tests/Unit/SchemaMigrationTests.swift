@@ -5,7 +5,7 @@ import Testing
 struct SchemaMigrationTests {
     @Test func openingAFreshDatabaseCreatesSearchSchema() throws {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-schema-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-schema-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent("library.sqlite")
         let store = try SQLiteLibraryStore(url: url)
@@ -30,7 +30,7 @@ struct SchemaMigrationTests {
 
     @Test func v1DatabaseMigratesThroughRecordingEventsAndSearch() throws {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-migrate-v1-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-migrate-v1-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent("library.sqlite")
 

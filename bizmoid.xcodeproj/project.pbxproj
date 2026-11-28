@@ -111,7 +111,7 @@
 		317CB940FE32CDDD01F53B9D /* EphemeralLibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A5E5122762BED65A81A99C /* EphemeralLibraryStore.swift */; };
 		31A99B5A2094E40E700A6C9C /* HTTPTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92021888C1B1A27F24E9035B /* HTTPTransport.swift */; };
 		31E8F9935BDCFCD15334757A /* PNGScreenshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071C60F5AA7585F11776774A /* PNGScreenshotStore.swift */; };
-		32DF12271681336BDA07D4A2 /* CaptAIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5902224311E9818D2E7202B /* CaptAIApp.swift */; };
+		32DF12271681336BDA07D4A2 /* BizmoidApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5902224311E9818D2E7202B /* BizmoidApp.swift */; };
 		32F9980A4DE51048052681C1 /* CaptureCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751C7C1630AD659700FAED87 /* CaptureCoordinator.swift */; };
 		34CC24B560869DFBE59A7220 /* FileSettingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF82CB3E3EB33A3735B00E5 /* FileSettingsStoreTests.swift */; };
 		34EA8134EAB127AC92DEC2AC /* SecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD2AAB2CAF446FBA65879447 /* SecretStore.swift */; };
@@ -421,7 +421,7 @@
 			containerPortal = A48E47138618365F1644F0DA /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 7FA8DFC10B31ABEFE0519C34;
-			remoteInfo = captAI;
+			remoteInfo = bizmoid;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -471,7 +471,7 @@
 		219ED40AD8CDD65F3F66854E /* PermissionProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionProvider.swift; sourceTree = "<group>"; };
 		21A5E5122762BED65A81A99C /* EphemeralLibraryStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EphemeralLibraryStore.swift; sourceTree = "<group>"; };
 		21CECF8D43EDD156E7BEC714 /* OpenAIAnalysisSource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Core/Providers/OpenAIAnalysisSource.swift; sourceTree = SOURCE_ROOT; };
-		2312F5032F05B1EDC8973815 /* CaptAIApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaptAIApp.swift; sourceTree = "<group>"; };
+		2312F5032F05B1EDC8973815 /* BizmoidApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BizmoidApp.swift; sourceTree = "<group>"; };
 		23566DB2475256709CCF320D /* MenuBarContent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MenuBarContent.swift; sourceTree = "<group>"; };
 		24DB03B065F97290AEC30342 /* VideoAnalysisCapabilities+Identity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "VideoAnalysisCapabilities+Identity.swift"; sourceTree = "<group>"; };
 		259F9BFB2DB3E09BFD9BB027 /* OpenAICompatibleOCRRecognizer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpenAICompatibleOCRRecognizer.swift; sourceTree = "<group>"; };
@@ -519,7 +519,7 @@
 		5B6E6C4422C341D05273F0EF /* ProvidersSettingsPane.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProvidersSettingsPane.swift; sourceTree = "<group>"; };
 		5BF82CB3E3EB33A3735B00E5 /* FileSettingsStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileSettingsStoreTests.swift; sourceTree = "<group>"; };
 		5C835FD9FBEA076B50EBF508 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		5D34199384E35016CCE64F95 /* captAIUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = captAIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5D34199384E35016CCE64F95 /* bizmoidUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = bizmoidUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5D6F3E8F94482459FAD92E80 /* VideoMomentParserTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoMomentParserTests.swift; sourceTree = "<group>"; };
 		5D9F1C8DACBD78D4DBBB1698 /* AppEnvironment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		5DFB7AE8580CD5D241A8F6B6 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -588,7 +588,7 @@
 		A528027E20971D9F1302D6D7 /* Fakes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Fakes.swift; sourceTree = "<group>"; };
 		A600F98F7A2B2236C9C77012 /* VideoWorkspaceController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoWorkspaceController.swift; sourceTree = "<group>"; };
 		A60DE65947360070B65BBBF1 /* AppSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
-		A6F5894B7EC1857893950105 /* CaptAIApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaptAIApp.swift; sourceTree = "<group>"; };
+		A6F5894B7EC1857893950105 /* BizmoidApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BizmoidApp.swift; sourceTree = "<group>"; };
 		A79505755B5EABDA12DE900E /* AppSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		A7E2B2AEA7C69DE26D1E1C10 /* WindowCoordinatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WindowCoordinatorTests.swift; sourceTree = "<group>"; };
 		AA424CA4951AB9F5189D4AD4 /* PrivacySettingsPane.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrivacySettingsPane.swift; sourceTree = "<group>"; };
@@ -612,7 +612,7 @@
 		C3CCEA290F9501E73F62F9A0 /* PermissionMapping.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionMapping.swift; sourceTree = "<group>"; };
 		C4827EF707BEE29F78822BC4 /* PrivacySettingsPane.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrivacySettingsPane.swift; sourceTree = "<group>"; };
 		C50216BC310A411A90A94339 /* RecordingStateMachine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecordingStateMachine.swift; sourceTree = "<group>"; };
-		C625B759577017A8FC221523 /* captAI.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = captAI.entitlements; sourceTree = "<group>"; };
+		C625B759577017A8FC221523 /* bizmoid.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = bizmoid.entitlements; sourceTree = "<group>"; };
 		C6A3078CEBB4785700A6DEA8 /* AppKitManagedWindow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppKitManagedWindow.swift; sourceTree = "<group>"; };
 		C8D069247372A2CAFFBC336D /* MenuBarContent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MenuBarContent.swift; sourceTree = "<group>"; };
 		C993CA62DEC181AF339FE6B3 /* ScreenCaptureKitCapturer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenCaptureKitCapturer.swift; sourceTree = "<group>"; };
@@ -629,18 +629,18 @@
 		D9AC8271374C776D9E895DCF /* PermissionStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionStore.swift; sourceTree = "<group>"; };
 		DA245F37BFEC4C16A4A1AF15 /* RecordingCoordinatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecordingCoordinatorTests.swift; sourceTree = "<group>"; };
 		DA43D9C8906675A5ECDA7CD7 /* Fakes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Fakes.swift; sourceTree = "<group>"; };
-		DB214D2C49B54052C4EF4C8F /* captAIUnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = captAIUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB214D2C49B54052C4EF4C8F /* bizmoidUnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = bizmoidUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DF6B752CEA706B50F5C06FBB /* CloudConsent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Core/Providers/CloudConsent.swift; sourceTree = SOURCE_ROOT; };
 		E1BC5332B247427AB115D4DA /* HeuristicActionClassifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Core/Actions/HeuristicActionClassifier.swift; sourceTree = SOURCE_ROOT; };
 		E3C69BFFEE65EE03B0736B84 /* SelectionOverlayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SelectionOverlayView.swift; sourceTree = "<group>"; };
 		E5196849DD202B1D9A29559E /* VideoAnalysisPrompt.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoAnalysisPrompt.swift; sourceTree = "<group>"; };
 		E53FD1A6C765CFE6F1D5A1DF /* AnnotationCanvasView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AnnotationCanvasView.swift; sourceTree = "<group>"; };
-		E5FCDB0981DABD06FFBBAA4F /* captAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = captAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5FCDB0981DABD06FFBBAA4F /* bizmoid.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bizmoid.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6587F2381519114EB9BA149 /* QuickCopyService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuickCopyService.swift; sourceTree = "<group>"; };
 		E79F62E9401A943E7B4B641F /* SQLiteLibraryStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SQLiteLibraryStoreTests.swift; sourceTree = "<group>"; };
 		EA2709475B27E149DB0982D9 /* KeychainSecretStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = App/Security/KeychainSecretStore.swift; sourceTree = SOURCE_ROOT; };
 		EB197DD177D66EC6A567D655 /* PermissionProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionProvider.swift; sourceTree = "<group>"; };
-		EB3FE03EC5DE6EF180537B6C /* captAIIntegrationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = captAIIntegrationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB3FE03EC5DE6EF180537B6C /* bizmoidIntegrationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = bizmoidIntegrationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		ECA8F2113CC832439D22BA37 /* AssistantView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssistantView.swift; sourceTree = "<group>"; };
 		ECF3C5FC1AE238C8CEFDD75B /* CaptureSettingsPane.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaptureSettingsPane.swift; sourceTree = "<group>"; };
 		EE58C3A793CF4312DEF5107A /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -649,7 +649,7 @@
 		F21AB311F30A472E87E04F30 /* ScreenCaptureKitRecorder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenCaptureKitRecorder.swift; sourceTree = "<group>"; };
 		F28EAA46AF95FAA178E6F191 /* PermissionTypes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionTypes.swift; sourceTree = "<group>"; };
 		F577B9BF7C76D9C330EF6AE3 /* ProvidersSettingsPane.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProvidersSettingsPane.swift; sourceTree = "<group>"; };
-		F5902224311E9818D2E7202B /* CaptAIApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaptAIApp.swift; sourceTree = "<group>"; };
+		F5902224311E9818D2E7202B /* BizmoidApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BizmoidApp.swift; sourceTree = "<group>"; };
 		F8DE62E4976249C9BEA67319 /* AppEnvironment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		F9F56BD5CC4A2E914FB7E094 /* ConsentGateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConsentGateTests.swift; sourceTree = "<group>"; };
 		FB6FE6C560E3BF742F65C473 /* ShortcutsSettingsPane.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShortcutsSettingsPane.swift; sourceTree = "<group>"; };
@@ -732,17 +732,17 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
-		089E01C25A13F359B9C00B8B /* captAIUnitTests-App */ = {
+		089E01C25A13F359B9C00B8B /* bizmoidUnitTests-App */ = {
 			isa = PBXGroup;
 			children = (
 				5D9F1C8DACBD78D4DBBB1698 /* AppEnvironment.swift */,
-				A6F5894B7EC1857893950105 /* CaptAIApp.swift */,
+				A6F5894B7EC1857893950105 /* BizmoidApp.swift */,
 				84C28288C07BDADEA2595F64 /* MenuBarContent.swift */,
 				5B5212BB05804F6A35D2E0CB /* Permissions */,
 				45626710727EEB6139EABE4A /* UITestSupport.swift */,
 				29C3D32561F4B4BB210B06BF /* Windows */,
 			);
-			name = "captAIUnitTests-App";
+			name = "bizmoidUnitTests-App";
 			path = App;
 			sourceTree = "<group>";
 		};
@@ -799,17 +799,17 @@
 				3B42442EBA9751EE0EBAAE3C /* Core */,
 				3287900BA4513CA90B45A5A0 /* Config */,
 				E9BBCD1FCD6ACA7ED1B8C49A /* Resources */,
-				3F61276B9CACF51F5D6CF020 /* captAIUnitTests */,
-				521924274109C2576D6DDB33 /* captAIUnitTestsSupport */,
-				089E01C25A13F359B9C00B8B /* captAIUnitTests-App */,
-				A46A248D4037DA9115CFDF2D /* captAIUnitTests-Features */,
-				A162470036F25604C705C12D /* captAIUnitTests-Core */,
-				A72C062C266C64DBC8503C14 /* captAIIntegrationTests */,
-				54906D8EAFB1B71542633804 /* captAIIntegrationTestsSupport */,
-				F20AA37DF1BA1D4CDDDA11E9 /* captAIIntegrationTests-App */,
-				E02F7EC76E18BB369811C6CD /* captAIIntegrationTests-Features */,
-				5207BE85B5882EDEDD8D3615 /* captAIIntegrationTests-Core */,
-				9E888E424D88EA7E284608B0 /* captAIUITests */,
+				3F61276B9CACF51F5D6CF020 /* bizmoidUnitTests */,
+				521924274109C2576D6DDB33 /* bizmoidUnitTestsSupport */,
+				089E01C25A13F359B9C00B8B /* bizmoidUnitTests-App */,
+				A46A248D4037DA9115CFDF2D /* bizmoidUnitTests-Features */,
+				A162470036F25604C705C12D /* bizmoidUnitTests-Core */,
+				A72C062C266C64DBC8503C14 /* bizmoidIntegrationTests */,
+				54906D8EAFB1B71542633804 /* bizmoidIntegrationTestsSupport */,
+				F20AA37DF1BA1D4CDDDA11E9 /* bizmoidIntegrationTests-App */,
+				E02F7EC76E18BB369811C6CD /* bizmoidIntegrationTests-Features */,
+				5207BE85B5882EDEDD8D3615 /* bizmoidIntegrationTests-Core */,
+				9E888E424D88EA7E284608B0 /* bizmoidUITests */,
 				D9F6EAEE7CBA889F39B784DB /* docs */,
 				C6A0992443519CE7F1111FDC /* scripts */,
 				8B3B93AEADA6960DDD765D7C /* Tests */,
@@ -853,7 +853,7 @@
 		3287900BA4513CA90B45A5A0 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				C625B759577017A8FC221523 /* captAI.entitlements */,
+				C625B759577017A8FC221523 /* bizmoid.entitlements */,
 				AD921DDC517FD3A54D1DC28C /* Local.xcconfig.example */,
 			);
 			path = Config;
@@ -900,7 +900,7 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		3F61276B9CACF51F5D6CF020 /* captAIUnitTests */ = {
+		3F61276B9CACF51F5D6CF020 /* bizmoidUnitTests */ = {
 			isa = PBXGroup;
 			children = (
 				2C5CE75A3AFEEC3018377443 /* AppSettingsTests.swift */,
@@ -948,7 +948,7 @@
 				06152a9a9053afe4547fb966 /* LibraryHistoryMaintenanceTests.swift */,
 				933bd43f7a6ea23ed399f9d8 /* SchemaMigrationTests.swift */,
 			);
-			name = captAIUnitTests;
+			name = bizmoidUnitTests;
 			path = Tests/Unit;
 			sourceTree = "<group>";
 		};
@@ -970,7 +970,7 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
-		5207BE85B5882EDEDD8D3615 /* captAIIntegrationTests-Core */ = {
+		5207BE85B5882EDEDD8D3615 /* bizmoidIntegrationTests-Core */ = {
 			isa = PBXGroup;
 			children = (
 				C53DBF47B1B4A3D027117CF7 /* Geometry */,
@@ -979,16 +979,16 @@
 				4079AD1CB3071D33A425F210 /* Storage */,
 				26292950B718B5597DA6BDF4 /* Utilities */,
 			);
-			name = "captAIIntegrationTests-Core";
+			name = "bizmoidIntegrationTests-Core";
 			path = Core;
 			sourceTree = "<group>";
 		};
-		521924274109C2576D6DDB33 /* captAIUnitTestsSupport */ = {
+		521924274109C2576D6DDB33 /* bizmoidUnitTestsSupport */ = {
 			isa = PBXGroup;
 			children = (
 				DA43D9C8906675A5ECDA7CD7 /* Fakes.swift */,
 			);
-			name = captAIUnitTestsSupport;
+			name = bizmoidUnitTestsSupport;
 			path = Tests/Support;
 			sourceTree = "<group>";
 		};
@@ -1003,12 +1003,12 @@
 			path = Annotations;
 			sourceTree = "<group>";
 		};
-		54906D8EAFB1B71542633804 /* captAIIntegrationTestsSupport */ = {
+		54906D8EAFB1B71542633804 /* bizmoidIntegrationTestsSupport */ = {
 			isa = PBXGroup;
 			children = (
 				A528027E20971D9F1302D6D7 /* Fakes.swift */,
 			);
-			name = captAIIntegrationTestsSupport;
+			name = bizmoidIntegrationTestsSupport;
 			path = Tests/Support;
 			sourceTree = "<group>";
 		};
@@ -1121,10 +1121,10 @@
 		7F22EAED8B7E0FED7608D651 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				E5FCDB0981DABD06FFBBAA4F /* captAI.app */,
-				DB214D2C49B54052C4EF4C8F /* captAIUnitTests.xctest */,
-				EB3FE03EC5DE6EF180537B6C /* captAIIntegrationTests.xctest */,
-				5D34199384E35016CCE64F95 /* captAIUITests.xctest */,
+				E5FCDB0981DABD06FFBBAA4F /* bizmoid.app */,
+				DB214D2C49B54052C4EF4C8F /* bizmoidUnitTests.xctest */,
+				EB3FE03EC5DE6EF180537B6C /* bizmoidIntegrationTests.xctest */,
+				5D34199384E35016CCE64F95 /* bizmoidUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1199,12 +1199,12 @@
 			path = Utilities;
 			sourceTree = "<group>";
 		};
-		9E888E424D88EA7E284608B0 /* captAIUITests */ = {
+		9E888E424D88EA7E284608B0 /* bizmoidUITests */ = {
 			isa = PBXGroup;
 			children = (
 				77F0BB8A4B684350BA2B89A5 /* SettingsUITests.swift */,
 			);
-			name = captAIUITests;
+			name = bizmoidUITests;
 			path = Tests/UI;
 			sourceTree = "<group>";
 		};
@@ -1221,7 +1221,7 @@
 			path = Panes;
 			sourceTree = "<group>";
 		};
-		A162470036F25604C705C12D /* captAIUnitTests-Core */ = {
+		A162470036F25604C705C12D /* bizmoidUnitTests-Core */ = {
 			isa = PBXGroup;
 			children = (
 				85BD4A6355A02047F497D5E1 /* Geometry */,
@@ -1230,7 +1230,7 @@
 				15D61D94AC2E718320690B7A /* Storage */,
 				6A16A4B998C7F4C4219B927E /* Utilities */,
 			);
-			name = "captAIUnitTests-Core";
+			name = "bizmoidUnitTests-Core";
 			path = Core;
 			sourceTree = "<group>";
 		};
@@ -1251,12 +1251,12 @@
 			path = Recording;
 			sourceTree = "<group>";
 		};
-		A46A248D4037DA9115CFDF2D /* captAIUnitTests-Features */ = {
+		A46A248D4037DA9115CFDF2D /* bizmoidUnitTests-Features */ = {
 			isa = PBXGroup;
 			children = (
 				4E80C34E07BD494DCC9D84AD /* Settings */,
 			);
-			name = "captAIUnitTests-Features";
+			name = "bizmoidUnitTests-Features";
 			path = Features;
 			sourceTree = "<group>";
 		};
@@ -1268,14 +1268,14 @@
 			path = Displays;
 			sourceTree = "<group>";
 		};
-		A72C062C266C64DBC8503C14 /* captAIIntegrationTests */ = {
+		A72C062C266C64DBC8503C14 /* bizmoidIntegrationTests */ = {
 			isa = PBXGroup;
 			children = (
 				937B370FDD17B7497EA24519 /* AppEnvironmentTests.swift */,
 				5BF82CB3E3EB33A3735B00E5 /* FileSettingsStoreTests.swift */,
 				81FEF3C4477C520F6F235617 /* ScreenshotStoreTests.swift */,
 			);
-			name = captAIIntegrationTests;
+			name = bizmoidIntegrationTests;
 			path = Tests/Integration;
 			sourceTree = "<group>";
 		};
@@ -1383,7 +1383,7 @@
 			children = (
 				C1DEE4A7F8A04CB8BD8F71AD /* Recording */,
 				7DE5E01BFC750201CB129BC9 /* AppEnvironment.swift */,
-				F5902224311E9818D2E7202B /* CaptAIApp.swift */,
+				F5902224311E9818D2E7202B /* BizmoidApp.swift */,
 				23566DB2475256709CCF320D /* MenuBarContent.swift */,
 				559AA0D15099BF262662057B /* Permissions */,
 				A0CB239A6A52B1EEE92CFDB2 /* UITestSupport.swift */,
@@ -1414,12 +1414,12 @@
 			path = Shortcuts;
 			sourceTree = "<group>";
 		};
-		E02F7EC76E18BB369811C6CD /* captAIIntegrationTests-Features */ = {
+		E02F7EC76E18BB369811C6CD /* bizmoidIntegrationTests-Features */ = {
 			isa = PBXGroup;
 			children = (
 				218038F93E2EEC541799C9C1 /* Settings */,
 			);
-			name = "captAIIntegrationTests-Features";
+			name = "bizmoidIntegrationTests-Features";
 			path = Features;
 			sourceTree = "<group>";
 		};
@@ -1469,17 +1469,17 @@
 			path = Panes;
 			sourceTree = "<group>";
 		};
-		F20AA37DF1BA1D4CDDDA11E9 /* captAIIntegrationTests-App */ = {
+		F20AA37DF1BA1D4CDDDA11E9 /* bizmoidIntegrationTests-App */ = {
 			isa = PBXGroup;
 			children = (
 				F8DE62E4976249C9BEA67319 /* AppEnvironment.swift */,
-				2312F5032F05B1EDC8973815 /* CaptAIApp.swift */,
+				2312F5032F05B1EDC8973815 /* BizmoidApp.swift */,
 				C8D069247372A2CAFFBC336D /* MenuBarContent.swift */,
 				BD969B357A652E2D7FA4AB76 /* Permissions */,
 				867BB30736590C2BFE4DADD6 /* UITestSupport.swift */,
 				898611470D91018FF0F20529 /* Windows */,
 			);
-			name = "captAIIntegrationTests-App";
+			name = "bizmoidIntegrationTests-App";
 			path = App;
 			sourceTree = "<group>";
 		};
@@ -1495,9 +1495,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		68D61EB564B7A915B9BF08A0 /* captAIUnitTests */ = {
+		68D61EB564B7A915B9BF08A0 /* bizmoidUnitTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FB15D7B88E88C2D831952F46 /* Build configuration list for PBXNativeTarget "captAIUnitTests" */;
+			buildConfigurationList = FB15D7B88E88C2D831952F46 /* Build configuration list for PBXNativeTarget "bizmoidUnitTests" */;
 			buildPhases = (
 				35C00E61C78075F952C48B60 /* Sources */,
 				AE8BA64E2E934D0406D14A93 /* Frameworks */,
@@ -1507,14 +1507,14 @@
 			);
 			dependencies = (
 			);
-			name = captAIUnitTests;
-			productName = captAIUnitTests;
-			productReference = DB214D2C49B54052C4EF4C8F /* captAIUnitTests.xctest */;
+			name = bizmoidUnitTests;
+			productName = bizmoidUnitTests;
+			productReference = DB214D2C49B54052C4EF4C8F /* bizmoidUnitTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		7DE4ED4A5B6AFF4FFAAD2D0F /* captAIIntegrationTests */ = {
+		7DE4ED4A5B6AFF4FFAAD2D0F /* bizmoidIntegrationTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9494DE19E1E593730D08BAA8 /* Build configuration list for PBXNativeTarget "captAIIntegrationTests" */;
+			buildConfigurationList = 9494DE19E1E593730D08BAA8 /* Build configuration list for PBXNativeTarget "bizmoidIntegrationTests" */;
 			buildPhases = (
 				78643540EB42E2621E5738C6 /* Sources */,
 				1EF3A40C8543EADAE5235687 /* Frameworks */,
@@ -1524,14 +1524,14 @@
 			);
 			dependencies = (
 			);
-			name = captAIIntegrationTests;
-			productName = captAIIntegrationTests;
-			productReference = EB3FE03EC5DE6EF180537B6C /* captAIIntegrationTests.xctest */;
+			name = bizmoidIntegrationTests;
+			productName = bizmoidIntegrationTests;
+			productReference = EB3FE03EC5DE6EF180537B6C /* bizmoidIntegrationTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		7FA8DFC10B31ABEFE0519C34 /* captAI */ = {
+		7FA8DFC10B31ABEFE0519C34 /* bizmoid */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 42E818B0E289C753FE9107D3 /* Build configuration list for PBXNativeTarget "captAI" */;
+			buildConfigurationList = 42E818B0E289C753FE9107D3 /* Build configuration list for PBXNativeTarget "bizmoid" */;
 			buildPhases = (
 				C225CB7B11495373B0EF82C2 /* Sources */,
 				D8818BF179E7CF748CCBF8EF /* Frameworks */,
@@ -1541,14 +1541,14 @@
 			);
 			dependencies = (
 			);
-			name = captAI;
-			productName = captAI;
-			productReference = E5FCDB0981DABD06FFBBAA4F /* captAI.app */;
+			name = bizmoid;
+			productName = bizmoid;
+			productReference = E5FCDB0981DABD06FFBBAA4F /* bizmoid.app */;
 			productType = "com.apple.product-type.application";
 		};
-		8421CB6027D8682C174C12C9 /* captAIUITests */ = {
+		8421CB6027D8682C174C12C9 /* bizmoidUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 95F57AFB36D4505DDD96A951 /* Build configuration list for PBXNativeTarget "captAIUITests" */;
+			buildConfigurationList = 95F57AFB36D4505DDD96A951 /* Build configuration list for PBXNativeTarget "bizmoidUITests" */;
 			buildPhases = (
 				2FC2167510B25FC5E691DB0B /* Sources */,
 				94748692FF29B2FB510A2B32 /* Frameworks */,
@@ -1559,9 +1559,9 @@
 			dependencies = (
 				0C4554EFE9C7D97A6D395BFA /* PBXTargetDependency */,
 			);
-			name = captAIUITests;
-			productName = captAIUITests;
-			productReference = 5D34199384E35016CCE64F95 /* captAIUITests.xctest */;
+			name = bizmoidUITests;
+			productName = bizmoidUITests;
+			productReference = 5D34199384E35016CCE64F95 /* bizmoidUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -1585,7 +1585,7 @@
 					};
 				};
 			};
-			buildConfigurationList = E2058DC61317BAAB21A5288A /* Build configuration list for PBXProject "captAI" */;
+			buildConfigurationList = E2058DC61317BAAB21A5288A /* Build configuration list for PBXProject "bizmoid" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -1598,10 +1598,10 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				7FA8DFC10B31ABEFE0519C34 /* captAI */,
-				68D61EB564B7A915B9BF08A0 /* captAIUnitTests */,
-				7DE4ED4A5B6AFF4FFAAD2D0F /* captAIIntegrationTests */,
-				8421CB6027D8682C174C12C9 /* captAIUITests */,
+				7FA8DFC10B31ABEFE0519C34 /* bizmoid */,
+				68D61EB564B7A915B9BF08A0 /* bizmoidUnitTests */,
+				7DE4ED4A5B6AFF4FFAAD2D0F /* bizmoidIntegrationTests */,
+				8421CB6027D8682C174C12C9 /* bizmoidUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -1949,7 +1949,7 @@
 				A98C96CC1B4446CEAF4B6687 /* ScreenshotAction.swift in Sources */,
 				5A491BEC9B784AF89C0FA19A /* HeuristicActionClassifier.swift in Sources */,
 				FDA727F2019C984547AFBFDE /* AppEnvironment.swift in Sources */,
-				32DF12271681336BDA07D4A2 /* CaptAIApp.swift in Sources */,
+				32DF12271681336BDA07D4A2 /* BizmoidApp.swift in Sources */,
 				5F33CA7301676E968175A06D /* MenuBarContent.swift in Sources */,
 				EDA3026C3820A1B9E79CD738 /* PermissionProvider.swift in Sources */,
 				751C7C1730AD659700FAED87 /* CaptureCoordinator.swift in Sources */,
@@ -2070,8 +2070,8 @@
 /* Begin PBXTargetDependency section */
 		0C4554EFE9C7D97A6D395BFA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = captAI;
-			target = 7FA8DFC10B31ABEFE0519C34 /* captAI */;
+			name = bizmoid;
+			target = 7FA8DFC10B31ABEFE0519C34 /* bizmoid */;
 			targetProxy = 61D37E9324143194CAC51818 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -2082,7 +2082,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Config/captAI.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/bizmoid.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -2091,18 +2091,18 @@
 				DEVELOPMENT_TEAM = DSN35A4YBL;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = captAI;
+				INFOPLIST_KEY_CFBundleDisplayName = bizmoid;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "captAI uses the microphone only if you turn on microphone audio when recording your screen.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "bizmoid uses the microphone only if you turn on microphone audio when recording your screen.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.captai.captAI;
-				PRODUCT_NAME = captAI;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bizmoid.bizmoid;
+				PRODUCT_NAME = bizmoid;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
@@ -2113,8 +2113,8 @@
 			buildSettings = {
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = app.captai.captAI.captAIUnitTests;
-				PRODUCT_NAME = captAIUnitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bizmoid.bizmoid.bizmoidUnitTests;
+				PRODUCT_NAME = bizmoidUnitTests;
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 			};
@@ -2125,8 +2125,8 @@
 			buildSettings = {
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = app.captai.captAI.captAIUnitTests;
-				PRODUCT_NAME = captAIUnitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bizmoid.bizmoid.bizmoidUnitTests;
+				PRODUCT_NAME = bizmoidUnitTests;
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 			};
@@ -2137,8 +2137,8 @@
 			buildSettings = {
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = app.captai.captAI.captAIIntegrationTests;
-				PRODUCT_NAME = captAIIntegrationTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bizmoid.bizmoid.bizmoidIntegrationTests;
+				PRODUCT_NAME = bizmoidIntegrationTests;
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 			};
@@ -2215,7 +2215,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Config/captAI.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/bizmoid.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -2224,18 +2224,18 @@
 				DEVELOPMENT_TEAM = DSN35A4YBL;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = captAI;
+				INFOPLIST_KEY_CFBundleDisplayName = bizmoid;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "captAI uses the microphone only if you turn on microphone audio when recording your screen.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "bizmoid uses the microphone only if you turn on microphone audio when recording your screen.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.captai.captAI;
-				PRODUCT_NAME = captAI;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bizmoid.bizmoid;
+				PRODUCT_NAME = bizmoid;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
@@ -2246,11 +2246,11 @@
 			buildSettings = {
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = app.captai.captAI.captAIUITests;
-				PRODUCT_NAME = captAIUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bizmoid.bizmoid.bizmoidUITests;
+				PRODUCT_NAME = bizmoidUITests;
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
-				TEST_TARGET_NAME = captAI;
+				TEST_TARGET_NAME = bizmoid;
 			};
 			name = Release;
 		};
@@ -2259,8 +2259,8 @@
 			buildSettings = {
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = app.captai.captAI.captAIIntegrationTests;
-				PRODUCT_NAME = captAIIntegrationTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bizmoid.bizmoid.bizmoidIntegrationTests;
+				PRODUCT_NAME = bizmoidIntegrationTests;
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
 			};
@@ -2333,18 +2333,18 @@
 			buildSettings = {
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = app.captai.captAI.captAIUITests;
-				PRODUCT_NAME = captAIUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bizmoid.bizmoid.bizmoidUITests;
+				PRODUCT_NAME = bizmoidUITests;
 				SDKROOT = macosx;
 				SWIFT_STRICT_CONCURRENCY = complete;
-				TEST_TARGET_NAME = captAI;
+				TEST_TARGET_NAME = bizmoid;
 			};
 			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		42E818B0E289C753FE9107D3 /* Build configuration list for PBXNativeTarget "captAI" */ = {
+		42E818B0E289C753FE9107D3 /* Build configuration list for PBXNativeTarget "bizmoid" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				003A161F9820E2B21185C06B /* Release */,
@@ -2353,7 +2353,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9494DE19E1E593730D08BAA8 /* Build configuration list for PBXNativeTarget "captAIIntegrationTests" */ = {
+		9494DE19E1E593730D08BAA8 /* Build configuration list for PBXNativeTarget "bizmoidIntegrationTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				44254A46F2C0D6A52BC9D619 /* Release */,
@@ -2362,7 +2362,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		95F57AFB36D4505DDD96A951 /* Build configuration list for PBXNativeTarget "captAIUITests" */ = {
+		95F57AFB36D4505DDD96A951 /* Build configuration list for PBXNativeTarget "bizmoidUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7CED55D705AEDE058524DE31 /* Release */,
@@ -2371,7 +2371,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		E2058DC61317BAAB21A5288A /* Build configuration list for PBXProject "captAI" */ = {
+		E2058DC61317BAAB21A5288A /* Build configuration list for PBXProject "bizmoid" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5D160FA2438961AE67408F4E /* Debug */,
@@ -2380,7 +2380,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		FB15D7B88E88C2D831952F46 /* Build configuration list for PBXNativeTarget "captAIUnitTests" */ = {
+		FB15D7B88E88C2D831952F46 /* Build configuration list for PBXNativeTarget "bizmoidUnitTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				3CAB206BF017A3C342AAB04E /* Release */,

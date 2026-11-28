@@ -26,7 +26,7 @@ struct VideoWorkspaceView: View {
         .onExitCommand { model.requestClose() }
         .onAppear { composerFocused = true }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("captAI recording workspace")
+        .accessibilityLabel("bizmoid recording workspace")
         .accessibilityIdentifier("video.workspace")
     }
 
@@ -35,7 +35,7 @@ struct VideoWorkspaceView: View {
             Image(systemName: "video")
                 .font(.headline)
                 .accessibilityHidden(true)
-            Text("captAI").font(.headline)
+            Text("bizmoid").font(.headline)
             Text("Recording")
                 .font(.caption.weight(.medium))
                 .padding(.horizontal, 8)

@@ -4,7 +4,7 @@ import Testing
 struct MOVRecordingStoreTests {
     @Test func availableURLAvoidsCollisions() throws {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-mov-store-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-mov-store-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
 
@@ -18,7 +18,7 @@ struct MOVRecordingStoreTests {
 
     @Test func prepareOutputURLCreatesFolder() throws {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-mov-missing-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-mov-missing-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         #expect(!FileManager.default.fileExists(atPath: dir.path))
         let url = try MOVRecordingStore.prepareOutputURL(in: dir)

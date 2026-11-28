@@ -39,7 +39,7 @@ struct VideoWorkspaceModelTests {
     ) -> VideoWorkspaceModel {
         let image = tinyImage()
         return VideoWorkspaceModel(
-            movieURL: URL(fileURLWithPath: "/tmp/captAI-tests/clip.mov"),
+            movieURL: URL(fileURLWithPath: "/tmp/bizmoid-tests/clip.mov"),
             metadata: Self.metadata,
             durationSeconds: duration,
             assetID: CaptureAssetID(),
@@ -104,7 +104,7 @@ struct VideoWorkspaceModelTests {
         let image = tinyImage()
         var maxFramesUsed = 0
         let model = VideoWorkspaceModel(
-            movieURL: URL(fileURLWithPath: "/tmp/captAI-tests/clip.mov"),
+            movieURL: URL(fileURLWithPath: "/tmp/bizmoid-tests/clip.mov"),
             metadata: Self.metadata,
             durationSeconds: 30,
             assetID: CaptureAssetID(),

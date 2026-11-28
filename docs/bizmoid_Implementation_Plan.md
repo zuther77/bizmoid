@@ -1,9 +1,9 @@
-# captAI — Coding Agent Implementation Plan
+# bizmoid — Coding Agent Implementation Plan
 
 **Version:** 1.0  
 **Date:** 17 November 2026  
 **Target:** Native macOS 26+ application; SwiftUI, AppKit, ScreenCaptureKit, Vision, AVFoundation, SQLite  
-**Baseline:** `captAI_PRD.md` (requirements) and `captAI_Design_Spec.md` (interface/interaction contract)  
+**Baseline:** `bizmoid_PRD.md` (requirements) and `bizmoid_Design_Spec.md` (interface/interaction contract)  
 **Execution style:** Sequential, independently demonstrable milestones; do not start a new milestone before the preceding gate is accepted.
 
 ## 1. What we are shipping
@@ -45,7 +45,7 @@
 ## 4. Recommended architecture and project tree
 
 ```text
-captAI/
+bizmoid/
   App/                     # menu bar app lifecycle, DI, startup, permissions
   Features/
     Capture/               # region selection, per-display overlay, still capture
@@ -398,7 +398,7 @@ A milestone is complete only when all conditions below hold:
 
 ## 8. Recommended agent instruction (paste at the beginning of each milestone)
 
-> You are implementing captAI, a native macOS 26+ utility. Read `captAI_PRD.md`, `captAI_Design_Spec.md`, and `captAI_Implementation_Plan.md` in full. Implement **only milestone M[NUMBER]** and the minimum shared foundation it requires. First summarize existing repository state and SDK/API uncertainties. Create a brief task checklist and tests before implementing. Use SwiftUI/AppKit/ScreenCaptureKit/Vision/AVFoundation and native Liquid Glass as specified; verify installed SDK signatures rather than guessing. Do not create pretend integrations, hardcode secret keys, or silently upload captures. Keep Quick Copy functional without a model or network. After implementation, run the relevant tests, report exact commands/results, provide a manual real-Mac verification checklist, and state `PASS`, `FAIL`, or `BLOCKED` with evidence. Do not start the next milestone until I approve this one.
+> You are implementing bizmoid, a native macOS 26+ utility. Read `bizmoid_PRD.md`, `bizmoid_Design_Spec.md`, and `bizmoid_Implementation_Plan.md` in full. Implement **only milestone M[NUMBER]** and the minimum shared foundation it requires. First summarize existing repository state and SDK/API uncertainties. Create a brief task checklist and tests before implementing. Use SwiftUI/AppKit/ScreenCaptureKit/Vision/AVFoundation and native Liquid Glass as specified; verify installed SDK signatures rather than guessing. Do not create pretend integrations, hardcode secret keys, or silently upload captures. Keep Quick Copy functional without a model or network. After implementation, run the relevant tests, report exact commands/results, provide a manual real-Mac verification checklist, and state `PASS`, `FAIL`, or `BLOCKED` with evidence. Do not start the next milestone until I approve this one.
 
 ## 9. Open decisions to settle during implementation
 

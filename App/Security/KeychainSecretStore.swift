@@ -4,7 +4,7 @@ import Security
 /// Stores secrets in the login Keychain as generic passwords, one account per provider. Values are never written
 /// to settings.json, logs or exports. New items are readable only while this Mac is unlocked and never sync.
 struct KeychainSecretStore: SecretStore {
-    static let defaultService = "app.captai.captAI.providers"
+    static let defaultService = "app.bizmoid.bizmoid.providers"
 
     let service: String
 

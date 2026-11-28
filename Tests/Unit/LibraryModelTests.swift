@@ -6,7 +6,7 @@ import Testing
 struct LibraryModelTests {
     private func sampleAsset(
         id: CaptureAssetID = CaptureAssetID(),
-        path: String = "/tmp/captAI-tests/library-model.png",
+        path: String = "/tmp/bizmoid-tests/library-model.png",
         created: Date = Date(timeIntervalSince1970: 1_800_000_000)
     ) -> CaptureAssetRecord {
         CaptureAssetRecord(
@@ -32,9 +32,9 @@ struct LibraryModelTests {
 
     @Test func multiSelectDeleteRemovesEveryChosenCapture() throws {
         let store = EphemeralLibraryStore()
-        let a = sampleAsset(id: CaptureAssetID(), path: "/tmp/captAI-tests/a.png", created: Date(timeIntervalSince1970: 3))
-        let b = sampleAsset(id: CaptureAssetID(), path: "/tmp/captAI-tests/b.png", created: Date(timeIntervalSince1970: 2))
-        let c = sampleAsset(id: CaptureAssetID(), path: "/tmp/captAI-tests/c.png", created: Date(timeIntervalSince1970: 1))
+        let a = sampleAsset(id: CaptureAssetID(), path: "/tmp/bizmoid-tests/a.png", created: Date(timeIntervalSince1970: 3))
+        let b = sampleAsset(id: CaptureAssetID(), path: "/tmp/bizmoid-tests/b.png", created: Date(timeIntervalSince1970: 2))
+        let c = sampleAsset(id: CaptureAssetID(), path: "/tmp/bizmoid-tests/c.png", created: Date(timeIntervalSince1970: 1))
         try store.upsert(a)
         try store.upsert(b)
         try store.upsert(c)
@@ -86,8 +86,8 @@ struct LibraryModelTests {
 
     @Test func searchFiltersSidebarToMatchingCaptures() throws {
         let store = EphemeralLibraryStore()
-        let match = sampleAsset(path: "/tmp/captAI-tests/match.png", created: Date(timeIntervalSince1970: 2))
-        let other = sampleAsset(path: "/tmp/captAI-tests/other.png", created: Date(timeIntervalSince1970: 1))
+        let match = sampleAsset(path: "/tmp/bizmoid-tests/match.png", created: Date(timeIntervalSince1970: 2))
+        let other = sampleAsset(path: "/tmp/bizmoid-tests/other.png", created: Date(timeIntervalSince1970: 1))
         try store.upsert(match)
         try store.upsert(other)
         try LibrarySearchIndexer.reindex(

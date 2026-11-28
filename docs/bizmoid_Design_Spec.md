@@ -1,4 +1,4 @@
-# captAI — Interface & Interaction Design Specification
+# bizmoid — Interface & Interaction Design Specification
 
 **Version:** 1.0 · Agent implementation companion to PRD  
 **Date:** 17 November 2026  
@@ -61,7 +61,7 @@ Use light and dark mode automatically. Do not fake Liquid Glass by layering arbi
 
 ### S2. Screenshot AI workspace
 Panel structure top-to-bottom:
-1. **Header (fixed):** captAI icon/title; content mode chip "Screenshot"; pin; minimize; close.
+1. **Header (fixed):** bizmoid icon/title; content mode chip "Screenshot"; pin; minimize; close.
 2. **Context status:** small captured-app name and time (when permission available); optional "View capture" toggle.
 3. **Analysis (scroll):** streamed summary with placeholders, retry/cancel, errors in-place.
 4. **Suggested actions:** chips from OCR classifier: Explain Error, Find Fix, Copy Code, Analyze Chart, Find Alternatives, Copy Text. No irrelevant chips.

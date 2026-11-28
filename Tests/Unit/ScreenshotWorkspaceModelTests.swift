@@ -17,7 +17,7 @@ struct ScreenshotWorkspaceModelTests {
     private func makeModel(
         source: FakeAnalysisSource = FakeAnalysisSource(),
         blank: Bool = false,
-        savedURL: URL? = URL(fileURLWithPath: "/tmp/captAI-tests/shots/capture.png"),
+        savedURL: URL? = URL(fileURLWithPath: "/tmp/bizmoid-tests/shots/capture.png"),
         copy: @escaping @MainActor () async -> Void = {},
         recognize: (@MainActor () async -> String)? = nil
     ) -> ScreenshotWorkspaceModel {
@@ -35,13 +35,13 @@ struct ScreenshotWorkspaceModelTests {
     // MARK: Save location
 
     @Test func theSaveLocationIsTheFolderTheFileWentTo() {
-        #expect(makeModel().savedFolderDisplay == "/tmp/captAI-tests/shots")
+        #expect(makeModel().savedFolderDisplay == "/tmp/bizmoid-tests/shots")
     }
 
     @Test func aFileInTheHomeFolderIsShownWithATilde() {
         let home = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
-        let model = makeModel(savedURL: home.appendingPathComponent("Pictures/captAI/capture.png"))
-        #expect(model.savedFolderDisplay == "~/Pictures/captAI")
+        let model = makeModel(savedURL: home.appendingPathComponent("Pictures/bizmoid/capture.png"))
+        #expect(model.savedFolderDisplay == "~/Pictures/bizmoid")
     }
 
     @Test func aFailedSaveHasNoLocation() {
@@ -443,7 +443,7 @@ struct ScreenshotWorkspaceModelTests {
         let source = FakeAnalysisSource()
         let model = ScreenshotWorkspaceModel(
             metadata: Self.metadata,
-            savedURL: URL(fileURLWithPath: "/tmp/captAI-tests/shots/capture.png"),
+            savedURL: URL(fileURLWithPath: "/tmp/bizmoid-tests/shots/capture.png"),
             imagePNG: png,
             appearsBlank: false,
             sourceProvider: { source },

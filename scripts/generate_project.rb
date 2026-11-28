@@ -1,10 +1,10 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Bootstrap-only: generated the original captAI.xcodeproj from the folder tree.
+# Bootstrap-only: generated the original bizmoid.xcodeproj from the folder tree.
 #
 # XCODE NOW OWNS THE PROJECT FILE (docs/DECISIONS.md D-001). Running this script deletes
-# captAI.xcodeproj and rebuilds it from scratch, discarding every change made in Xcode
+# bizmoid.xcodeproj and rebuilds it from scratch, discarding every change made in Xcode
 # (signing, capabilities, target membership, build settings). It is kept for reference only
 # and refuses to run unless you pass --force.
 #
@@ -16,16 +16,16 @@ require 'xcodeproj'
 require 'fileutils'
 
 unless ARGV.include?('--force')
-  warn 'Refusing to run: this replaces captAI.xcodeproj and discards changes made in Xcode.'
+  warn 'Refusing to run: this replaces bizmoid.xcodeproj and discards changes made in Xcode.'
   warn 'See docs/DECISIONS.md D-001. Pass --force only if you really want to regenerate.'
   exit 1
 end
 
 ROOT = File.expand_path('..', __dir__)
-PROJECT_PATH = File.join(ROOT, 'captAI.xcodeproj')
+PROJECT_PATH = File.join(ROOT, 'bizmoid.xcodeproj')
 
-APP_NAME = 'captAI'
-BUNDLE_ID = 'app.captai.captAI'
+APP_NAME = 'bizmoid'
+BUNDLE_ID = 'app.bizmoid.bizmoid'
 DEPLOYMENT_TARGET = '27.0'
 
 FileUtils.rm_rf(PROJECT_PATH)
@@ -75,9 +75,9 @@ app.build_configurations.each do |config|
   s['INFOPLIST_KEY_LSUIElement'] = 'YES'
   s['INFOPLIST_KEY_LSApplicationCategoryType'] = 'public.app-category.productivity'
   s['INFOPLIST_KEY_NSMicrophoneUsageDescription'] =
-    'captAI uses the microphone only if you turn on microphone audio when recording your screen.'
+    'bizmoid uses the microphone only if you turn on microphone audio when recording your screen.'
   s['INFOPLIST_KEY_NSHumanReadableCopyright'] = ''
-  s['CODE_SIGN_ENTITLEMENTS'] = 'Config/captAI.entitlements'
+  s['CODE_SIGN_ENTITLEMENTS'] = 'Config/bizmoid.entitlements'
   s['MARKETING_VERSION'] = '0.1.0'
   s['CURRENT_PROJECT_VERSION'] = '1'
   s['ASSETCATALOG_COMPILER_APPICON_NAME'] = 'AppIcon'
@@ -92,7 +92,7 @@ end
 
 # Entitlements are referenced by build setting; keep them visible in the navigator too.
 config_group = project.main_group['Config'] || project.main_group.new_group('Config', 'Config')
-config_group.new_file('captAI.entitlements')
+config_group.new_file('bizmoid.entitlements')
 config_group.new_file('Local.xcconfig.example')
 
 # Asset catalog (app icon placeholder and accent colour).
@@ -108,7 +108,7 @@ def add_sources_without_entry_point(project, target)
     full = File.join(ROOT, dir)
     add_tree(project, group_for(project, "#{target.name}-#{dir}", dir), full, target, ROOT)
   end
-  entry = target.source_build_phase.files.find { |f| f.file_ref&.path == 'CaptAIApp.swift' }
+  entry = target.source_build_phase.files.find { |f| f.file_ref&.path == 'BizmoidApp.swift' }
   target.source_build_phase.remove_build_file(entry) if entry
 end
 
@@ -135,9 +135,9 @@ def add_test_target(project, app, name, dir, ui: false)
   target
 end
 
-unit = add_test_target(project, app, 'captAIUnitTests', 'Unit')
-integration = add_test_target(project, app, 'captAIIntegrationTests', 'Integration')
-ui = add_test_target(project, app, 'captAIUITests', 'UI', ui: true)
+unit = add_test_target(project, app, 'bizmoidUnitTests', 'Unit')
+integration = add_test_target(project, app, 'bizmoidIntegrationTests', 'Integration')
+ui = add_test_target(project, app, 'bizmoidUITests', 'UI', ui: true)
 
 project.main_group.new_group('docs', 'docs')
 project.main_group.new_group('scripts', 'scripts')

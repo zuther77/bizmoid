@@ -382,7 +382,7 @@ final class RecordingCoordinator {
                 captureBoundsPoints: artifact.captureBoundsPoints,
                 backingScale: artifact.backingScale
             ))
-            NotificationCenter.default.post(name: .captAILibraryDidChange, object: nil)
+            NotificationCenter.default.post(name: .bizmoidLibraryDidChange, object: nil)
             return id
         } catch {
             diagnostics.error(.capture, "recording.libraryFailed", error: error as? AppError ?? .libraryFailed)

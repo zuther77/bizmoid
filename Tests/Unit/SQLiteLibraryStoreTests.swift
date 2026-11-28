@@ -5,7 +5,7 @@ import Testing
 struct SQLiteLibraryStoreTests {
     private func tempStore() throws -> (SQLiteLibraryStore, URL) {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("captAI-library-tests-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("bizmoid-library-tests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent("library.sqlite")
         return (try SQLiteLibraryStore(url: url), url)
@@ -15,7 +15,7 @@ struct SQLiteLibraryStoreTests {
         CaptureAssetRecord(
             id: id,
             kind: .image,
-            filePath: "/tmp/captAI-tests/shots/capture.png",
+            filePath: "/tmp/bizmoid-tests/shots/capture.png",
             creationTime: Date(timeIntervalSince1970: 1_800_000_000),
             widthPx: 400,
             heightPx: 300,
@@ -111,7 +111,7 @@ struct SQLiteLibraryStoreTests {
         let asset = CaptureAssetRecord(
             id: CaptureAssetID(),
             kind: .video,
-            filePath: "/tmp/captAI-tests/clip.mov",
+            filePath: "/tmp/bizmoid-tests/clip.mov",
             creationTime: Date(timeIntervalSince1970: 1_800_000_000),
             widthPx: 800,
             heightPx: 600,

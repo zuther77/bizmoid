@@ -28,7 +28,7 @@ enum AppError: Error, Equatable, Sendable {
     case cloudConsentDeclined
     /// Settings > Privacy is set to never send captures to cloud providers.
     case cloudBlocked
-    /// Provider problem: captAI could not reach the model provider.
+    /// Provider problem: bizmoid could not reach the model provider.
     case providerUnavailable
     /// Provider problem: The model is not installed on the provider.
     case providerModelNotFound
@@ -42,7 +42,7 @@ enum AppError: Error, Equatable, Sendable {
     case providerServerError
     /// Provider problem: The provider rejected the request.
     case providerRequestRejected
-    /// Provider problem: The provider sent an answer captAI could not read.
+    /// Provider problem: The provider sent an answer bizmoid could not read.
     case providerResponseInvalid
     /// The local history library (SQLite) could not be opened or written. Paths and SQL are never included.
     case libraryFailed
@@ -100,19 +100,19 @@ extension AppError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .permissionNotDetermined(let kind):
-            "captAI has not requested \(kind.displayName) access yet."
+            "bizmoid has not requested \(kind.displayName) access yet."
         case .permissionDenied(let kind):
-            "\(kind.displayName) access is turned off for captAI."
+            "\(kind.displayName) access is turned off for bizmoid."
         case .permissionRestricted(let kind):
             "\(kind.displayName) access is restricted by your device settings."
         case .permissionPendingRelaunch(let kind):
-            "\(kind.displayName) access takes effect after captAI restarts."
+            "\(kind.displayName) access takes effect after bizmoid restarts."
         case .settingsLoadFailed:
             "Your saved settings could not be read, so defaults are being used."
         case .settingsSaveFailed:
             "Your change could not be saved."
         case .settingsVersionUnsupported:
-            "Your saved settings were created by a newer version of captAI, so defaults are being used."
+            "Your saved settings were created by a newer version of bizmoid, so defaults are being used."
         case .operationCancelled:
             "The operation was cancelled."
         case .captureFailed:
@@ -126,13 +126,13 @@ extension AppError: LocalizedError {
         case .analysisFailed:
             "The analysis could not be completed."
         case .keychainFailed:
-            "captAI could not access the Keychain."
+            "bizmoid could not access the Keychain."
         case .cloudConsentDeclined:
             "This screenshot was not sent."
         case .cloudBlocked:
             "Cloud providers are turned off."
         case .providerUnavailable:
-            "captAI could not reach the model provider."
+            "bizmoid could not reach the model provider."
         case .providerModelNotFound:
             "The model is not installed on the provider."
         case .providerModelLacksVision:
@@ -146,7 +146,7 @@ extension AppError: LocalizedError {
         case .providerRequestRejected:
             "The provider rejected the request."
         case .providerResponseInvalid:
-            "The provider sent an answer captAI could not read."
+            "The provider sent an answer bizmoid could not read."
         case .libraryFailed:
             "The history library could not be updated."
         case .recordingFailed:
@@ -161,11 +161,11 @@ extension AppError: LocalizedError {
         case .permissionNotDetermined:
             "Choose Request Access in Settings > Privacy."
         case .permissionDenied:
-            "Turn captAI on in System Settings > Privacy & Security, then relaunch captAI."
+            "Turn bizmoid on in System Settings > Privacy & Security, then relaunch bizmoid."
         case .permissionRestricted:
             "Ask your administrator to allow access."
         case .permissionPendingRelaunch:
-            "If you just allowed it, relaunch captAI to finish turning it on."
+            "If you just allowed it, relaunch bizmoid to finish turning it on."
         case .settingsLoadFailed, .settingsVersionUnsupported:
             "Your previous settings were kept as a backup and were not overwritten."
         case .settingsSaveFailed:
@@ -173,7 +173,7 @@ extension AppError: LocalizedError {
         case .operationCancelled:
             nil
         case .captureFailed:
-            "Try again. If it keeps happening, check that captAI is turned on in System Settings > Privacy & Security > Screen Recording."
+            "Try again. If it keeps happening, check that bizmoid is turned on in System Settings > Privacy & Security > Screen Recording."
         case .captureDisplayChanged:
             "Press the shortcut again."
         case .captureSaveFailed:
@@ -183,7 +183,7 @@ extension AppError: LocalizedError {
         case .analysisFailed:
             "Try again."
         case .keychainFailed:
-            "Check that captAI may use the login Keychain, then try again."
+            "Check that bizmoid may use the login Keychain, then try again."
         case .cloudConsentDeclined:
             "Nothing left this Mac."
         case .cloudBlocked:
@@ -207,7 +207,7 @@ extension AppError: LocalizedError {
         case .libraryFailed:
             "Try again. If it keeps happening, check that your disk has free space."
         case .recordingFailed:
-            "Try again. If it keeps happening, check that captAI is turned on in System Settings > Privacy & Security > Screen Recording."
+            "Try again. If it keeps happening, check that bizmoid is turned on in System Settings > Privacy & Security > Screen Recording."
         case .recordingSaveFailed:
             "Check that the recordings folder exists and that your disk has free space."
         }

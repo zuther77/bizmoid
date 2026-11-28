@@ -12,7 +12,7 @@ struct RecordingCoordinatorTests {
     private static let layout = DisplayLayout(displays: [display])
     private static let selection = layout.captureSelection(forSelection: CGRect(x: 100, y: 600, width: 200, height: 100))!
     private static let folder = FileManager.default.temporaryDirectory
-        .appendingPathComponent("captAI-recording-tests-\(UUID().uuidString)", isDirectory: true)
+        .appendingPathComponent("bizmoid-recording-tests-\(UUID().uuidString)", isDirectory: true)
 
     private struct Harness {
         let coordinator: RecordingCoordinator

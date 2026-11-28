@@ -1,4 +1,4 @@
-# captAI
+# bizmoid
 
 A native, local-first macOS menu-bar app for capturing what’s on your screen and talking about it with an AI assistant — without breaking your workflow.
 
@@ -24,7 +24,7 @@ Defaults (editable in Settings): screenshot `⌘⇧8`, recording `⌘⇧9`, Quic
 
 ## Install
 
-Download a notarized DMG from [GitHub Releases](https://github.com/zuther77/captAI/releases), open it, and drag **captAI** to Applications. Grant Screen Recording when prompted (you may need to relaunch once).
+Download a notarized DMG from [GitHub Releases](https://github.com/zuther77/bizmoid/releases), open it, and drag **bizmoid** to Applications. Grant Screen Recording when prompted (you may need to relaunch once).
 
 ## Build from source
 
@@ -38,11 +38,11 @@ scripts/run.sh            # build Debug and launch (menu bar: camera.viewfinder)
 scripts/test.sh           # unit + integration (default)
 ```
 
-Open `captAI.xcodeproj` in Xcode for the usual ⌘R / ⌘U workflow. **Xcode owns the project file** — edit membership there when you add sources.
+Open `bizmoid.xcodeproj` in Xcode for the usual ⌘R / ⌘U workflow. **Xcode owns the project file** — edit membership there when you add sources.
 
-If a nested sandbox breaks Swift macros (`malformed response`), use `CAPTAI_DISABLE_SWIFT_SANDBOX=1` with the scripts.
+If a nested sandbox breaks Swift macros (`malformed response`), use `BIZMOID_DISABLE_SWIFT_SANDBOX=1` with the scripts.
 
-Release packaging for GitHub Releases: notarize a Developer ID build, then `scripts/package-dmg.sh /path/to/captAI.app`. See [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md).
+Release packaging for GitHub Releases: notarize a Developer ID build, then `scripts/package-dmg.sh /path/to/bizmoid.app`. See [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md).
 
 ## Layout
 
@@ -59,9 +59,9 @@ scripts/    build, test, run, package-dmg
 
 | Doc | Purpose |
 |---|---|
-| [`docs/captAI_PRD.md`](docs/captAI_PRD.md) | Product requirements |
-| [`docs/captAI_Design_Spec.md`](docs/captAI_Design_Spec.md) | Design |
-| [`docs/captAI_Implementation_Plan.md`](docs/captAI_Implementation_Plan.md) | Milestone plan |
+| [`docs/bizmoid_PRD.md`](docs/bizmoid_PRD.md) | Product requirements |
+| [`docs/bizmoid_Design_Spec.md`](docs/bizmoid_Design_Spec.md) | Design |
+| [`docs/bizmoid_Implementation_Plan.md`](docs/bizmoid_Implementation_Plan.md) | Milestone plan |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Accepted product/tech decisions |
 | [`docs/TEST_MATRIX.md`](docs/TEST_MATRIX.md) | Manual test gates |
 | [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) | Open limitations |

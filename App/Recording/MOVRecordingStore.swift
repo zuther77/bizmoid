@@ -7,10 +7,10 @@ enum MOVRecordingStore {
     static func defaultFolder() -> URL {
         let movies = FileManager.default.urls(for: .moviesDirectory, in: .userDomainMask).first
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Movies")
-        return movies.appendingPathComponent("captAI", isDirectory: true)
+        return movies.appendingPathComponent("bizmoid", isDirectory: true)
     }
 
-    /// Ensures `folder` exists and returns a collision-free `captAI ….mov` URL inside it.
+    /// Ensures `folder` exists and returns a collision-free `bizmoid ….mov` URL inside it.
     static func prepareOutputURL(in folder: URL, for date: Date = Date()) throws(AppError) -> URL {
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -20,12 +20,12 @@ enum MOVRecordingStore {
         return availableURL(in: folder, for: date)
     }
 
-    /// "captAI 2026-11-25 at 14.05.09.mov", with " 2", " 3", ... if taken.
+    /// "bizmoid 2026-11-25 at 14.05.09.mov", with " 2", " 3", ... if taken.
     static func availableURL(in folder: URL, for date: Date) -> URL {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        let base = "captAI \(formatter.string(from: date))"
+        let base = "bizmoid \(formatter.string(from: date))"
         var candidate = folder.appendingPathComponent("\(base).mov")
         var counter = 2
         while FileManager.default.fileExists(atPath: candidate.path) {
