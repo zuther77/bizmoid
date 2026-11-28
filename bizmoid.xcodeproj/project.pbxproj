@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B2C3D4E5F60718293A4B5C6D /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5C /* AppIcon.icon */; };
 		f444eac479cd6017fece3c9a /* LibraryHistoryMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72e9b91b85d9cb7aa4c0ca04 /* LibraryHistoryMaintenance.swift */; };
 		af4dee2358c783cecd75aed3 /* LibraryHistoryMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72e9b91b85d9cb7aa4c0ca04 /* LibraryHistoryMaintenance.swift */; };
 		57b156c353b9b26b0e66a310 /* LibraryHistoryMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72e9b91b85d9cb7aa4c0ca04 /* LibraryHistoryMaintenance.swift */; };
@@ -644,6 +645,7 @@
 		ECA8F2113CC832439D22BA37 /* AssistantView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssistantView.swift; sourceTree = "<group>"; };
 		ECF3C5FC1AE238C8CEFDD75B /* CaptureSettingsPane.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaptureSettingsPane.swift; sourceTree = "<group>"; };
 		EE58C3A793CF4312DEF5107A /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5C /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		F00AAF7AAEE8E66B94391468 /* Diagnostics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
 		F1C1B7F77E8199DD37C4A6E7 /* TextRecognizing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TextRecognizing.swift; sourceTree = "<group>"; };
 		F21AB311F30A472E87E04F30 /* ScreenCaptureKitRecorder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenCaptureKitRecorder.swift; sourceTree = "<group>"; };
@@ -1426,6 +1428,7 @@
 		E9BBCD1FCD6ACA7ED1B8C49A /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D4E5F60718293A4B5C /* AppIcon.icon */,
 				EE58C3A793CF4312DEF5107A /* Assets.xcassets */,
 			);
 			path = Resources;
@@ -1632,6 +1635,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B2C3D4E5F60718293A4B5C6D /* AppIcon.icon in Resources */,
 				5724746585EC8EA766CB3F93 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

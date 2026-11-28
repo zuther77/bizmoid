@@ -5,7 +5,7 @@ Only open, deferred, or still-relevant mitigations. Resolved / accepted / fixed 
 | ID | Milestone | Severity | Issue | Status |
 |---|---|---|---|---|
 | KI-002 | M0 | Low | Only Xcode 27 beta / macOS 27.3 was available. The deployment target is macOS 27.0 (D-010), so the app is not expected to run on macOS 26. | Deferred: backwards compatibility to macOS 26 is a later task (see D-010). |
-| KI-003 | M0 | Low | Menu-bar status item still uses SF Symbol `camera.viewfinder` rather than a template derived from the app icon. | App icon (aperture + neural) is in `AppIcon.appiconset`; menu-bar template optional polish. |
+| KI-003 | M0 | Low | Menu-bar status item still uses SF Symbol `camera.viewfinder` rather than a template derived from the app icon. | App icon is Icon Composer `Resources/AppIcon.icon`; menu-bar template optional polish. |
 | KI-004 | M0 | Low | `Config/Shared.xcconfig` signs ad-hoc, so an ad-hoc build gets a new identity each time and macOS may re-prompt for Screen Recording because TCC ties the grant to the signature. | Mitigated: targets use Apple Development with the owner's team. A fresh clone needs its own team in Xcode. |
 | KI-005 | M0 | Low | Granting Screen Recording through the system prompt usually takes effect only after relaunching bizmoid. The Privacy pane can still show "Not requested" or "Denied" until then. | Mitigated in M1 (D-016): capture alerts offer "Relaunch bizmoid". The Privacy pane itself does not yet offer it. |
 | KI-006 | M0 | Info | Building inside another macOS sandbox (some CI runners, agent harnesses) fails with "external macro implementation type ... produced malformed response". | Workaround: `BIZMOID_DISABLE_SWIFT_SANDBOX=1 scripts/build.sh`. Not needed on a normal developer Mac. |
