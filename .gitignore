@@ -19,3 +19,4 @@ xcuserdata/
 
 # Code graph index
 .codegraph/
+dist/
