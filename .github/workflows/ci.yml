@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: |
+          # Prefer newest installed Xcode; macOS 27 / Xcode 27 required to compile.
+          ls /Applications | grep -i xcode || true
+          sudo xcode-select -s /Applications/Xcode-beta.app/Contents/Developer 2>/dev/null \
+            || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+      - name: Unit tests
+        env:
+          BIZMOID_DISABLE_SWIFT_SANDBOX: "1"
+        run: ./scripts/test.sh unit

@@ -4,7 +4,14 @@ Capture what’s on your screen. Understand it without leaving your flow.
 
 **bizmoid** is a local-first macOS menu-bar app for region screenshots, screen recording, on-device OCR, and AI follow-up chat — with your own API keys or a local model.
 
-[Download](https://github.com/zuther77/bizmoid/releases) · [Docs](docs/) · [License](LICENSE)
+<p>
+  <a href="https://github.com/zuther77/bizmoid/releases/latest"><img src="https://img.shields.io/github/v/release/zuther77/bizmoid?style=flat-square&label=release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-27%2B-black?style=flat-square&logo=apple&logoColor=white" alt="macOS 27+">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/zuther77/bizmoid?style=flat-square" alt="MIT license"></a>
+</p>
+
+[Download](https://github.com/zuther77/bizmoid/releases) · [Docs](docs/) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
 ---
 
@@ -39,11 +46,15 @@ cp Config/Local.xcconfig.example Config/Local.xcconfig  # set your team
 ./scripts/run.sh
 ```
 
-Open `bizmoid.xcodeproj` in Xcode for the usual ⌘R / ⌘U workflow.
+Open `bizmoid.xcodeproj` in Xcode for the usual ⌘R / ⌘U workflow. See [docs/build.md](docs/build.md).
+
+## Architecture
+
+Menu-bar agent with `App/` (wiring + capture), `Features/` (UI), and `Core/` (models, OCR, providers, library). Details: [docs/architecture.md](docs/architecture.md).
 
 ## Privacy
 
-Captures and library data stay on your Mac. Cloud analysis runs only with an explicit provider and consent policy. Secrets live in Keychain.
+Captures and library data stay on your Mac. Cloud analysis runs only with an explicit provider and consent policy. Secrets live in Keychain. More: [docs/privacy.md](docs/privacy.md).
 
 ## License
 

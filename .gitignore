@@ -20,3 +20,6 @@ xcuserdata/
 # Code graph index
 .codegraph/
 dist/
+
+# Private maintainer notes (local only)
+docs-internal/
