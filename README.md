@@ -4,6 +4,7 @@ Capture what’s on your screen. Understand it without leaving your flow.
 
 **bizmoid** is a local-first macOS menu-bar app for region screenshots, screen recording, on-device OCR, and AI follow-up chat — with your own API keys or a local model.
 
+
 <p>
   <a href="https://github.com/zuther77/bizmoid/releases/latest"><img src="https://img.shields.io/github/v/release/zuther77/bizmoid?style=flat-square&label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-27%2B-black?style=flat-square&logo=apple&logoColor=white" alt="macOS 27+">
@@ -25,6 +26,19 @@ Capture what’s on your screen. Understand it without leaving your flow.
 
 **Shortcuts (editable):** Screenshot `⌘⇧8` · Recording `⌘⇧9` · Quick Copy `⇧⌘H`
 
+## Usage 
+
+
+` cmd + shift + H` - Quick copy 
+
+` cmd + shift + 8` - Screenshot Assistant 
+
+` cmd + shift + 9` - Screen Recording Assistant 
+
+These are default shortcuts and are remappable
+
+PS: There is a setting called - "Allow screenshots and recordings of the assistant" in Settings > Privacy. Turning this off hides the app from Mac's native screen capture tool as well as screen recordings.
+
 ## Requirements
 
 - macOS 27+
@@ -37,6 +51,7 @@ Capture what’s on your screen. Understand it without leaving your flow.
 3. Grant Screen Recording; relaunch once if prompted
 
 > First launch may show a Gatekeeper prompt for internet downloads. Prefer **Open** from the context menu if macOS blocks the app.
+> Working on getting this app notarized by Apple. 
 
 ## Build from source
 
