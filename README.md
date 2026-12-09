@@ -16,6 +16,12 @@ Capture what’s on your screen. Understand it without leaving your flow.
 
 ---
 
+## Demo
+
+<video src="bizmoid-demo.mp4" controls playsinline width="100%">
+  <a href="bizmoid-demo.mp4">Watch the demo (bizmoid-demo.mp4)</a>
+</video>
+
 ## Features
 
 - **Screenshot + assistant** — select a region, keep a frozen overlay, chat beside it
