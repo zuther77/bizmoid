@@ -183,8 +183,8 @@ final class AppEnvironment {
         videoWorkspace.openProviders = { windows.showSettings(pane: .providers) }
         settings.onSettingsSaved = { [shortcuts, workspace, videoWorkspace] saved in
             shortcuts.apply(saved)
-            workspace.applyScreenSharing(allowCapture: saved.allowWorkspaceScreenCapture)
-            videoWorkspace.applyScreenSharing(allowCapture: saved.allowWorkspaceScreenCapture)
+            workspace.applyScreenSharing(allowCapture: saved.effectiveWorkspaceScreenCapture)
+            videoWorkspace.applyScreenSharing(allowCapture: saved.effectiveWorkspaceScreenCapture)
         }
         return AppEnvironment(
             diagnostics: diagnostics,

@@ -169,7 +169,7 @@ final class VideoWorkspaceController {
         panel.onCancel = { [weak model] in model?.requestClose() }
         self.panel = panel
         applyLevels(pinned: model.isPinned)
-        applyScreenSharing(allowCapture: settings().allowWorkspaceScreenCapture)
+        applyScreenSharing(allowCapture: settings().effectiveWorkspaceScreenCapture)
 
         NSApp.activate()
         panel.makeKeyAndOrderFront(nil)

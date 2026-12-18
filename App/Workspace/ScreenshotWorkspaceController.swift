@@ -189,7 +189,7 @@ final class ScreenshotWorkspaceController: ScreenshotWorkspacePresenting {
         self.frozen = frozen
         self.assistant = assistant
         applyLevels(pinned: model.isPinned)
-        applyScreenSharing(allowCapture: preferences.allowWorkspaceScreenCapture)
+        applyScreenSharing(allowCapture: preferences.effectiveWorkspaceScreenCapture)
 
         screenObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification,

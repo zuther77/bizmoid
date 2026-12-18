@@ -101,6 +101,14 @@ struct CaptureCoordinatorTests {
         #expect(h.overlay.lastDimOpacity == 0.40)
     }
 
+    @Test func ghostModeIsPassedToSelection() async {
+        var settings = AppSettings()
+        settings.ghostMode = true
+        let h = makeHarness(settings: settings)
+        await h.coordinator.startScreenshot()
+        #expect(h.overlay.lastGhostMode == true)
+    }
+
     @Test func aConfiguredScreenshotFolderIsUsed() async throws {
         var settings = AppSettings()
         settings.screenshotFolderPath = "/tmp/bizmoid-tests/custom"

@@ -58,15 +58,24 @@ struct PrivacySettingsPane: View {
             }
 
             Section {
+                Toggle("Ghost Mode", isOn: Binding(
+                    get: { model.settings.ghostMode },
+                    set: { value in model.update { $0.ghostMode = value } }
+                ))
+                .accessibilityIdentifier("settings.privacy.ghostMode")
+
                 Toggle("Allow screenshots and recordings of the assistant", isOn: Binding(
                     get: { model.settings.allowWorkspaceScreenCapture },
                     set: { value in model.update { $0.allowWorkspaceScreenCapture = value } }
                 ))
                 .accessibilityIdentifier("settings.privacy.workspaceCapture")
+                .disabled(model.settings.ghostMode)
             } header: {
                 Text("Workspace capture")
             } footer: {
-                Text(model.settings.allowWorkspaceScreenCapture
+                Text(model.settings.ghostMode
+                    ? "Selection has no visible outline or dimming. Ghost Mode requests that workspace windows stay out of screen sharing, but visibility depends on macOS and the sharing app."
+                    : model.settings.allowWorkspaceScreenCapture
                     ? "macOS screenshot and screen-recording tools can include the frozen capture and assistant. bizmoid’s own captures still leave them out."
                     : "Off by default. The frozen capture and assistant stay out of macOS screenshots and recordings (⌘⇧3 / ⌘⇧4 / ⌘⇧5).")
             }
@@ -138,7 +147,7 @@ private struct PermissionRow: View {
     private var purpose: String {
         switch kind {
         case .screenCapture: "Needed for screenshots, Quick Copy and recording."
-        case .microphone: "Only needed if you turn on microphone audio when recording."
+        case .microphone: "Needed for voice dictation and optional microphone audio in recordings."
         }
     }
 }

@@ -131,7 +131,7 @@ final class RecordingCoordinator {
         switch current.defaultRecordingTarget {
         case .region:
             state = .selecting
-            let outcome = await overlay.runSelection(layout: layout(), dimOpacity: current.clampedOverlayDimOpacity)
+            let outcome = await overlay.runSelection(layout: layout(), dimOpacity: current.clampedOverlayDimOpacity, ghostMode: current.ghostMode)
             switch outcome {
             case .cancelled:
                 overlay.dismiss()
@@ -289,7 +289,7 @@ final class RecordingCoordinator {
         activeScope = scope
         state = .armed
 
-        if case .region(let selection) = scope {
+        if case .region(let selection) = scope, !settings.ghostMode {
             shade.present(
                 hole: selection.appKitRect,
                 layout: layout(),

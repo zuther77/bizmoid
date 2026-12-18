@@ -19,6 +19,7 @@ final class SelectionOverlayView: NSView {
     /// This display's frame in AppKit global points; the view's own origin is the display's bottom-left.
     var displayFrame: CGRect = .zero
     var dimOpacity: Double = 0.35
+    var ghostMode = false
     /// The whole selection in AppKit global points. Every display draws the part that falls on it.
     var selection: CGRect? { didSet { needsDisplay = true } }
     /// The W x H label. Only the display the pointer is on sets it, so the label appears once.
@@ -32,6 +33,13 @@ final class SelectionOverlayView: NSView {
     // MARK: Drawing
 
     override func draw(_ dirtyRect: NSRect) {
+        if ghostMode {
+            // A fully transparent window can be skipped by WindowServer hit testing. Keep a
+            // barely perceptible backing so the panel receives the selection gesture.
+            NSColor.black.withAlphaComponent(1.0 / 255.0).setFill()
+            bounds.fill(using: .copy)
+            return
+        }
         NSColor.black.withAlphaComponent(dimOpacity).setFill()
         bounds.fill(using: .copy)
 
@@ -100,11 +108,11 @@ final class SelectionOverlayView: NSView {
     }
 
     override func cursorUpdate(with event: NSEvent) {
-        NSCursor.crosshair.set()
+        (ghostMode ? NSCursor.arrow : NSCursor.crosshair).set()
     }
 
     override func resetCursorRects() {
-        addCursorRect(bounds, cursor: .crosshair)
+        addCursorRect(bounds, cursor: ghostMode ? .arrow : .crosshair)
     }
 
     // MARK: Input

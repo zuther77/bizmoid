@@ -14,6 +14,7 @@ struct AppSettingsTests {
         // PRD FR-O04: Quick Copy history is off by default.
         #expect(settings.saveQuickCopyToHistory == false)
         #expect(settings.allowWorkspaceScreenCapture == false)
+        #expect(settings.ghostMode == false)
         #expect(settings.recordSystemAudio == false)
         #expect(settings.recordMicrophone == false)
         #expect(settings.screenshotFolderPath == nil)
@@ -53,6 +54,8 @@ struct AppSettingsTests {
         settings.cloudConsentPolicy = .localOnly
         settings.saveQuickCopyToHistory = true
         settings.allowWorkspaceScreenCapture = true
+        settings.ghostMode = true
+        #expect(!settings.effectiveWorkspaceScreenCapture)
         settings.analysisProvider = .ollama
         settings.ollamaModel = "gemma4:e4b-mlx"
         settings.ollamaEndpoint = "http://127.0.0.1:11500"

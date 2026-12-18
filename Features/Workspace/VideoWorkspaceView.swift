@@ -262,6 +262,7 @@ struct VideoWorkspaceView: View {
                 return .handled
             }
             .accessibilityIdentifier("video.composer")
+            VoiceDictationButton(draft: Binding(get: { model.draft }, set: { model.draft = $0 }))
             if model.canStop {
                 Button { model.stop() } label: {
                     Image(systemName: "stop.fill").frame(width: 28, height: 28)

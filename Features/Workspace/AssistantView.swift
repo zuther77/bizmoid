@@ -1,5 +1,7 @@
 import AppKit
 import SwiftUI
+import AVFoundation
+import Speech
 
 /// The floating assistant (Design Spec S2): one frosted window holding a header, a reading card, a composer
 /// and a footer.
@@ -281,6 +283,7 @@ struct AssistantView: View {
                 }
                 .accessibilityLabel("Message")
                 .accessibilityIdentifier("workspace.composer")
+            VoiceDictationButton(draft: Binding(get: { model.draft }, set: { model.draft = $0 }))
             if model.canStop {
                 Button {
                     model.stop()
@@ -390,5 +393,194 @@ private struct WindowDragHandle: NSViewRepresentable {
         override func mouseDown(with event: NSEvent) {
             window?.performDrag(with: event)
         }
+    }
+}
+
+
+/// Serializes audio delivery with ending the recognition request.
+private final class DictationAudioSink: @unchecked Sendable {
+    private let lock = NSLock()
+    private let request: SFSpeechAudioBufferRecognitionRequest
+    private var ended = false
+
+    init(request: SFSpeechAudioBufferRecognitionRequest) { self.request = request }
+
+    func append(_ buffer: AVReadOnlyAudioPCMBuffer) {
+        lock.lock()
+        defer { lock.unlock() }
+        if !ended { request.append(AVAudioPCMBuffer(copying: buffer)) }
+    }
+
+    func end() {
+        lock.lock()
+        defer { lock.unlock() }
+        if !ended { ended = true; request.endAudio() }
+    }
+}
+
+/// Dictation is kept on this Mac and never sends a message automatically.
+@MainActor
+@Observable
+final class VoiceDictation {
+    private(set) var isListening = false
+    private(set) var isPreparing = false
+    var errorMessage: String?
+    private var engine: AVAudioEngine?
+    private var audioSink: DictationAudioSink?
+    private var task: SFSpeechRecognitionTask?
+    private var latestText = ""
+    private var sessionID = UUID()
+    private var onComplete: ((String) -> Void)?
+
+    func start(onComplete: @escaping (String) -> Void) async {
+        guard !isListening, !isPreparing else { return }
+        isPreparing = true
+        let id = UUID()
+        sessionID = id
+        defer { if sessionID == id { isPreparing = false } }
+        let speechStatus = await withCheckedContinuation { continuation in
+            SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
+        }
+        guard sessionID == id else { return }
+        guard speechStatus == .authorized else {
+            errorMessage = "Allow Speech Recognition for bizmoid in System Settings to use dictation."
+            return
+        }
+        let microphoneGranted = await AVCaptureDevice.requestAccess(for: .audio)
+        guard sessionID == id else { return }
+        guard microphoneGranted else {
+            errorMessage = "Allow Microphone access for bizmoid in System Settings to use dictation."
+            return
+        }
+        guard let recognizer = SFSpeechRecognizer(), recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else {
+            errorMessage = "On-device speech recognition is unavailable for the current language."
+            return
+        }
+        let audioEngine = AVAudioEngine()
+        let recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
+        recognitionRequest.requiresOnDeviceRecognition = true
+        recognitionRequest.shouldReportPartialResults = true
+        let input = audioEngine.inputNode
+        let format = input.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else {
+            errorMessage = "No microphone is available for dictation."
+            return
+        }
+        self.onComplete = onComplete
+        latestText = ""
+        let sink = DictationAudioSink(request: recognitionRequest)
+        audioSink = sink
+        engine = audioEngine
+        do {
+            try input.installAudioTap(onBus: 0, bufferSize: AVAudioFrameCount(format.sampleRate * 0.1), format: format) { buffer, _ in
+                sink.append(buffer)
+            }
+        } catch {
+            engine = nil
+            audioSink = nil
+            self.onComplete = nil
+            errorMessage = "Could not start the microphone. Please try again."
+            return
+        }
+        task = recognizer.recognitionTask(with: recognitionRequest) { [weak self] result, error in
+            let text = result?.bestTranscription.formattedString
+            let isFinal = result?.isFinal == true
+            let failed = error != nil
+            Task { @MainActor [weak self] in
+                guard let self, self.sessionID == id else { return }
+                if let text { self.latestText = text }
+                if isFinal || failed {
+                    let hadText = !self.latestText.isEmpty
+                    self.finish()
+                    if failed && !hadText {
+                        self.errorMessage = "Dictation stopped before speech could be recognized. Please try again."
+                    }
+                }
+            }
+        }
+        do {
+            audioEngine.prepare()
+            try audioEngine.start()
+            isListening = true
+        } catch {
+            stop(discard: true)
+            errorMessage = "Could not start the microphone. Please try again."
+        }
+    }
+
+    func stop(discard: Bool = false) {
+        guard !discard, isListening else {
+            finish(discard: discard)
+            return
+        }
+        // Stop capturing immediately, but allow the recognizer to deliver its final words.
+        engine?.stop()
+        engine?.inputNode.removeTap(onBus: 0)
+        engine = nil
+        audioSink?.end()
+        isListening = false
+        isPreparing = true
+        let id = sessionID
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(2))
+            guard let self, self.sessionID == id else { return }
+            self.finish()
+        }
+    }
+
+    private func finish(discard: Bool = false) {
+        sessionID = UUID()
+        isPreparing = false
+        engine?.stop()
+        engine?.inputNode.removeTap(onBus: 0)
+        audioSink?.end()
+        task?.cancel()
+        engine = nil
+        audioSink = nil
+        task = nil
+        isListening = false
+        let text = latestText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let completion = onComplete
+        onComplete = nil
+        latestText = ""
+        if !discard && !text.isEmpty { completion?(text) }
+    }
+
+}
+
+struct VoiceDictationButton: View {
+    @Binding var draft: String
+    @State private var dictation = VoiceDictation()
+
+    var body: some View {
+        Button {
+            if dictation.isListening || dictation.isPreparing {
+                dictation.stop()
+            } else {
+                Task {
+                    await dictation.start { text in
+                        if !draft.isEmpty && !draft.last!.isWhitespace { draft += " " }
+                        draft += text
+                    }
+                }
+            }
+        } label: {
+            Image(systemName: dictation.isListening ? "stop.circle.fill" : "mic")
+                .foregroundStyle(dictation.isListening ? .red : .secondary)
+                .frame(width: 28, height: 28)
+        }
+        .buttonStyle(.plain)
+        .help(dictation.isListening ? "Stop dictation" : "Dictate a message")
+        .accessibilityLabel(dictation.isListening ? "Stop dictation" : "Dictate a message")
+        .accessibilityIdentifier("workspace.dictation")
+        .alert("Dictation unavailable", isPresented: Binding(
+            get: { dictation.errorMessage != nil },
+            set: { if !$0 { dictation.errorMessage = nil } }
+        )) {
+            Button("OK") { dictation.errorMessage = nil }
+        } message: {
+            Text(dictation.errorMessage ?? "")
+        }
+        .onDisappear { dictation.stop(discard: true) }
     }
 }

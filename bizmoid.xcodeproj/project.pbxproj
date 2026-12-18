@@ -2099,7 +2099,8 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "bizmoid uses the microphone only if you turn on microphone audio when recording your screen.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "bizmoid uses the microphone when you dictate a message or enable microphone audio in a recording.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "bizmoid transcribes dictated messages on your Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -2232,7 +2233,8 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "bizmoid uses the microphone only if you turn on microphone audio when recording your screen.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "bizmoid uses the microphone when you dictate a message or enable microphone audio in a recording.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "bizmoid transcribes dictated messages on your Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

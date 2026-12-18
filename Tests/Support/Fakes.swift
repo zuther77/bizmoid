@@ -129,9 +129,12 @@ final class FakeOverlay: SelectionOverlayPresenting {
     private(set) var lastDimOpacity: Double?
     private var pending: CheckedContinuation<SelectionOutcome, Never>?
 
-    func runSelection(layout: DisplayLayout, dimOpacity: Double) async -> SelectionOutcome {
+    private(set) var lastGhostMode: Bool?
+
+    func runSelection(layout: DisplayLayout, dimOpacity: Double, ghostMode: Bool) async -> SelectionOutcome {
         runCount += 1
         lastDimOpacity = dimOpacity
+        lastGhostMode = ghostMode
         guard suspends else { return outcome }
         return await withCheckedContinuation { pending = $0 }
     }

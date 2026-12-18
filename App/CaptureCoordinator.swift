@@ -112,7 +112,7 @@ final class CaptureCoordinator {
         }
 
         state = .selecting
-        let outcome = await overlay.runSelection(layout: layout(), dimOpacity: settings().clampedOverlayDimOpacity)
+        let outcome = await overlay.runSelection(layout: layout(), dimOpacity: settings().clampedOverlayDimOpacity, ghostMode: settings().ghostMode)
 
         switch outcome {
         case .cancelled:

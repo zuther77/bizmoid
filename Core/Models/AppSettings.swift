@@ -222,6 +222,10 @@ struct AppSettings: Equatable, Codable, Sendable {
     /// When false (default), the assistant and frozen capture use `sharingType = .none` so macOS
     /// screenshots/recordings skip them. Turn on for demos so macOS ⌘⇧3/4/5 can capture the workspace.
     var allowWorkspaceScreenCapture = false
+    /// Suppress capture selection visuals and request that workspace windows stay out of shares.
+    var ghostMode = false
+
+    var effectiveWorkspaceScreenCapture: Bool { allowWorkspaceScreenCapture && !ghostMode }
 
     static let overlayDimRange: ClosedRange<Double> = 0.30...0.40
     static let captureBorderWidthRange: ClosedRange<Double> = 0...8
@@ -348,6 +352,7 @@ struct AppSettings: Equatable, Codable, Sendable {
         cloudConsentPolicy = try container.decodeIfPresent(CloudConsentPolicy.self, forKey: .cloudConsentPolicy) ?? defaults.cloudConsentPolicy
         saveQuickCopyToHistory = try container.decodeIfPresent(Bool.self, forKey: .saveQuickCopyToHistory) ?? defaults.saveQuickCopyToHistory
         allowWorkspaceScreenCapture = try container.decodeIfPresent(Bool.self, forKey: .allowWorkspaceScreenCapture) ?? defaults.allowWorkspaceScreenCapture
+        ghostMode = try container.decodeIfPresent(Bool.self, forKey: .ghostMode) ?? defaults.ghostMode
         analysisProvider = try container.decodeIfPresent(AnalysisProviderChoice.self, forKey: .analysisProvider) ?? defaults.analysisProvider
         ollamaModel = try container.decodeIfPresent(String.self, forKey: .ollamaModel) ?? defaults.ollamaModel
         ollamaEndpoint = try container.decodeIfPresent(String.self, forKey: .ollamaEndpoint) ?? defaults.ollamaEndpoint

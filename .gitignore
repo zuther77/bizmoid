@@ -23,3 +23,6 @@ dist/
 
 # Private maintainer notes (local only)
 docs-internal/
+
+# demo video 
+/demo-video

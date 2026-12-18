@@ -19,7 +19,7 @@ final class SelectionOverlayController: SelectionOverlayPresenting {
         panels.values.map { CGWindowID($0.windowNumber) }
     }
 
-    func runSelection(layout: DisplayLayout, dimOpacity: Double) async -> SelectionOutcome {
+    func runSelection(layout: DisplayLayout, dimOpacity: Double, ghostMode: Bool) async -> SelectionOutcome {
         // A second request while one is running would stack overlays; the coordinator prevents it, this guards it.
         guard continuation == nil else { return .cancelled }
         dismiss()
@@ -28,7 +28,7 @@ final class SelectionOverlayController: SelectionOverlayPresenting {
         self.machine = machine
         return await withCheckedContinuation { continuation in
             self.continuation = continuation
-            present(layout: layout, dimOpacity: dimOpacity)
+            present(layout: layout, dimOpacity: dimOpacity, ghostMode: ghostMode)
         }
     }
 
@@ -56,7 +56,7 @@ final class SelectionOverlayController: SelectionOverlayPresenting {
 
     // MARK: Presenting
 
-    private func present(layout: DisplayLayout, dimOpacity: Double) {
+    private func present(layout: DisplayLayout, dimOpacity: Double, ghostMode: Bool) {
         let frontmost = NSWorkspace.shared.frontmostApplication
         previousApplication = (frontmost?.processIdentifier == ProcessInfo.processInfo.processIdentifier) ? nil : frontmost
 
@@ -87,6 +87,7 @@ final class SelectionOverlayController: SelectionOverlayPresenting {
             view.controller = self
             view.displayFrame = display.frame
             view.dimOpacity = dimOpacity
+            view.ghostMode = ghostMode
             view.hint = SelectionOverlayView.defaultHint
             panel.contentView = view
 
